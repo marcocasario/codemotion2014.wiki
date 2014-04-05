@@ -95,6 +95,7 @@ All'interno del nostro <article> aggiungiamo dei div specificando una classe/id 
 * speed
 
 ```
+<!-- esempio di codice -->
 <article class="article clearfix">
 <div class="left">Accuracy: </div><div class="accuracy right">0</div><br>
 <div class="left">Altitude: </div><div class="altitude right">0</div><br>
