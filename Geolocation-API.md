@@ -208,8 +208,44 @@ Il risultato dovrebbe essere molto simile a questo:
 
 #### Step 4. Aggiungiamo il percorso per raggiungere la sede
 
+Aggiungiamo delle nuove variabili all'interno della funzione loadMap.
+Impostiamo nei primi due latitudine e longitudine del punto di arrivo.
+La terza è il nostro oggetto google con il punto sulla mappa.
+directionsDisplay e directionsService richiamano i servizi google per inizializzare gli oggetti necessari per richiedere la direzione e per effettuare il render sulla mappa.
+```
+var locationLatitude = 41.901556, locationLongitude = 12.502005, //Stazione di Roma Termini
+  locationLatlng = new google.maps.LatLng(locationLatitude,locationLongitude),
+  directionsDisplay = new google.maps.DirectionsRenderer(),
+  directionsService = new google.maps.DirectionsService();
+```
 
+Successivamente scriviamo una nuova funzione all'interno della loadMap() che chiama le api di google e chiede il percorso da fare partendo dai due punti.
 
+> inserire la funzione dopo la dichiarazione delle variabili
 
+```
+function calcolaPercorso() {
+    var request = {
+      origin:myLatlng,
+      destination:locationLatlng,
+      travelMode: google.maps.TravelMode.DRIVING
+    };
+    directionsService.route(request, function(result, status) {
+      if (status == google.maps.DirectionsStatus.OK) {
+        directionsDisplay.setDirections(result);
+      }
+    });
+  }
+```
+
+Come ultimo passaggio, dopo la definizione del nostro primo marker, possiamo richiamare la funzione appena definita ed effettuare il render sulla mappa
+
+```
+//add direction information
+  calcolaPercorso();
+  
+  //set map to directionsDisplay object
+  directionsDisplay.setMap(map);
+```
 
 > Salva ed aggiorna la pagina http://localhost:8888
