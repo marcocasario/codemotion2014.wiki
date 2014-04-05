@@ -32,20 +32,96 @@ contact.html
 
 Aggiungiamo quindi il nuovo collegamento alla pagina contact.html nel menù della nostra index.html e del nostro file company.html.
 
+```
 <!-- @index.html/company.html -->
 <li><a href="contact.html" title="contact">Contact</a></li>
+```
 
 Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/contact.js.
 
+```
 <!-- @contact.html -->
 <script src="js/main.js"></script>
 <script src="js/contact.js"></script>
+```
 
 
-#### Step 2. Comincia le HTML5 Webstorage API
+#### Step 2. Utilizziamo le HTML5 Webstorage API
+
+La nostra pagina dei contatti deve contenere nella parte centrale solo il form per l'inserimento dei dati anagrafici.
+
+Rimuoviamo tutto il resto degli oggetti.
 
 
+Aggiungiamo nel nostro file contact.js l'evento al submit del form.
+```
+$('#form').submit(saveUser);
+```
 
+Implementiamo quindi la nuova funzione saveUser:
+```
+function saveUser (e){
+    e.preventDefault();
+    //se i dati vengono popolati con successo, inviamo la richiesta al servizio
+    if ( userModel.setData($(this).serializeArray())){
+        saveLocalstorageData();
+    }
+}
+```
+
+La funzione saveUser, richiamata al click sul tasto send, richiama la funzione saveUser() che richiama due funzioni:
+
+userModel.setData();
+saveLocalStorageData();
+
+> e.preventDefault() serve solo per bloccare le azioni di default della pagina. in alcuni casi (IE < 9) potrebbe essere necessario anche un return false;
+
+Implementiamo le due funzioni richieste dalla funzione saveUser();
+
+#### userModel()
+```
+function UserModel(  ) {
+    if ( !isNotNull( data )){
+      var data = {};
+    }
+
+    //set data model
+    this.setData = function ( newData ){
+        
+        if (newData && newData.length > 0){
+            for (var i = 0; i < newData.length; i++){
+                data[newData[i].name] = newData[i].value;
+            }
+        }else if ( isNotNull( newData ) ){
+            data = newData;
+        }else {
+            console.log('Errore....');
+            return false;
+        }
+        return true;
+
+    };
+
+    //get data model
+    this.getData = function (){
+        return data;
+    };
+    return this;
+}
+```
+
+#### saveLocalstorageData( )
+```
+function saveLocalstorageData( ){
+    console.log('Salvataggio dei dati utente', userModel);
+    //
+    localStorage.setItem('userData', JSON.stringify( userModel.getData()) )
+    return true;
+
+}
+```
+
+Aggiungiamo anche la funzione
 
 
 ***
@@ -57,4 +133,3 @@ Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html 
 ***
 ### Networking API
 #### Step 1. 
-
