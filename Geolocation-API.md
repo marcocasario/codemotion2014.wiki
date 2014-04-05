@@ -31,14 +31,14 @@ Aggiungiamo i nuovi file al progetto:
 Aggiungiamo quindi il nuovo collegamento alla pagina company.html nel menù della nostra index.html.
 
 ```
-#!html @index.html
+<!-- @index.html -->
 <li><a href="company.html" title="Company">Company</a></li>
 ```
 
 Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/company.js.
 
 ```
-#!html @company.html
+<!-- @company.html -->
 <script src="js/main.js"></script>
 <script src="js/company.js"></script>
 ```
@@ -48,7 +48,7 @@ Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html 
 Apriamo il file js/company.js, ed aggiungiamo una nuova funzione per la nostra pagina web.
 
 ```
-#! Javascript
+/* Javascript @company.js */
 /* Comincia la nostra applicazione */
 function loadDemo() {
 
@@ -57,7 +57,7 @@ function loadDemo() {
 
 A questo punto controlliamo che il browser supporti le Geolocation API controllando se il nostro oggetto è valorizzato:
 ```
-#!Javascript
+/* Javascript @company.js */
 if(navigator.geolocation) {
 }
 ```
@@ -65,6 +65,7 @@ if(navigator.geolocation) {
 Inseriamo all'interno del "if" il codice per caricare le informazioni sulla geolocalizzazione dell'utente che sta visitando la pagina utilizzando la funzione:
 
 ```
+/* Javascript @company.js */
 navigator.geolocation.getCurrentPosition(
    function(position) {
       //inserire il codice per aggiornare gli elementi della pagina
@@ -99,6 +100,7 @@ A questo punto all'interno della funzione javascript possiamo utilizzare jquery 
 > Quando sei pronto per fare il primo test, ricorda di aggiungere in fondo al tuo company.js il comando per inizializzare tutta la funzione appena creata.
 
  ```
+/* Javascript @company.js */
 /* Inizializzazione del codice */
 loadDemo();
 ```
