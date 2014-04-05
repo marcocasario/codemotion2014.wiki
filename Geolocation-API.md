@@ -202,6 +202,10 @@ new google.maps.Marker({
 
 > Salva ed aggiorna la pagina http://localhost:8888
 
+Il risultato dovrebbe essere molto simile a questo:
+![mapsonpage](https://cloud.githubusercontent.com/assets/281553/2623159/8adf79b6-bcdc-11e3-9113-3cb8db3a6f07.png)
+
+
 #### Step 4. Aggiungiamo il percorso per raggiungere la sede
 
 
