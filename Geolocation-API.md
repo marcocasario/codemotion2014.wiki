@@ -95,7 +95,7 @@ All'interno del nostro <article> aggiungiamo dei div specificando una classe/id 
 * speed
 
 ```
-<!-- esempio di codice -->
+<!-- esempio di codice @company.html -->
 <article class="article clearfix">
 <div class="left">Accuracy: </div><div class="accuracy right">0</div><br>
 <div class="left">Altitude: </div><div class="altitude right">0</div><br>
@@ -108,6 +108,16 @@ All'interno del nostro <article> aggiungiamo dei div specificando una classe/id 
 ```
 
 A questo punto all'interno della funzione javascript possiamo utilizzare jquery per popolare la nostra pagina web con le informazioni che ci arrivano dall'oggetto position.
+
+```
+/* @company.js */
+$('.accuracy').html( position.coords.accuracy );
+$('.altitude').html( position.coords.altitude );
+$('.altitudeAccuracy').html( position.coords.altitudeAccuracy );
+$('.heading').html( position.coords.heading );
+$('.latitude').html( position.coords.latitude );
+$('.longitude').html( position.coords.longitude );
+```
 
 > Quando sei pronto per fare il primo test, ricorda di aggiungere in fondo al tuo company.js il comando per inizializzare tutta la funzione appena creata.
 
