@@ -4,6 +4,11 @@ Il mediaQuery Bookmarklet è uno strumento utile in fase di progettazione e di t
 
 #### Step 1. Installare mediaQuery bookmarklet
 
+> Il tool funziona su:
+> * Chrome 9+
+> * Safari 5.1.5
+> * iOS 5.1.1
+
 Aggiungere un nuovo bookmark con il seguente contenuto:
 ```
 javascript:%20(function%20()%20{var%20jsCode%20=%20document.createElement(%27script%27);jsCode.setAttribute(%27src%27,%20%27http://sparkbox.github.com/mediaQueryBookmarklet/bookmarklet-js/mediaQueryBookmarklet.js%27);document.body.appendChild(jsCode);}());
@@ -34,6 +39,9 @@ Segue una lista di tool utili per lo sviluppo con le mediaquery:
 [Crome Window Resizer](https://chrome.google.com/webstore/detail/window-resizer/kkelicaakdanhinjdeammmilcgefonfh)
 
 [Resizer](http://codebomber.com/jquery/resizer/)
+
+
+***
 
 ### Analisi della pagina alle basse risoluzioni
 L'approccio mobile first (o mobile up) è quello che parte dalla progettazione della pagina alle basse risoluzioni per vedere come si comporta il contenuto.
