@@ -1,28 +1,44 @@
 ### Installare ed usare il mediaBookmarklet
 Il mediaQuery Bookmarklet è uno strumento utile in fase di progettazione e di test delle mediaqueries.
 
+
 #### Step 1. Installare mediaQuery bookmarklet
-Scaricare il file dal seguente indirizzo: http://seesparkbox.com/foundry/media_query_bookmarklet.Per installarlo è sufficiente trascinarlo sulla barra dei proferiti del browser.
-![lab1_1](https://cloud.githubusercontent.com/assets/281553/2592949/d8f7a826-ba7a-11e3-9666-2d8e70af6fb9.png)
+
+Aggiungere un nuovo bookmark con il seguente contenuto:
+```
+javascript:%20(function%20()%20{var%20jsCode%20=%20document.createElement(%27script%27);jsCode.setAttribute(%27src%27,%20%27http://sparkbox.github.com/mediaQueryBookmarklet/bookmarklet-js/mediaQueryBookmarklet.js%27);document.body.appendChild(jsCode);}());
+```
+
+![add bookmark](https://cloud.githubusercontent.com/assets/281553/2622245/18edecac-bc9b-11e3-9f1c-49d155338ace.png)
+
+Oppure, [a questo indirizzo ](http://seesparkbox.com/foundry/media_query_bookmarklet) trovi la pagina ufficiale per installare il tool.
 
 Una volta aggiunto sulla barra, per utilizzarlo sarà sufficiente cliccare sul link. Così facendo il tool verrà immediatamente eseguito.
 
-#### Step 2. Usare il bookmarklet
-Una volta lanciato il bookmarklet esporrà una finestra in alto a sinistra Comparirà un box inalto a sinistra con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
 
-[image]
+
+#### Step 2. Usare il bookmarklet
+Una volta lanciato il bookmarklet mostrerà una nuova "finestra" sul browser con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
+
+![Bookmarklet in action](https://cloud.githubusercontent.com/assets/281553/2622250/a46eee74-bc9c-11e3-89eb-49f04c0fe1fd.png)
 
 Cambiando la dimensione della finestra i valori nel box cambieranno di conseguenza. Questo tool ci permetterà, in fase di progettazione del sito, di capire a che risoluzioni applicare le mediaquery, ed in fase di test di vedere con precisione quando le mediaqueries verranno applicate
+
+
 
 #### Step 3. Ulteriori tool per il responsive
 Segue una lista di tool utili per lo sviluppo con le mediaquery:
 
-RWD Bookmarklet
-Resize Window
-Resolution Test
+[Viewport Resizer](http://lab.maltewassermann.com/viewport-resizer/)
+
+[Crome Window Resizer](https://chrome.google.com/webstore/detail/window-resizer/kkelicaakdanhinjdeammmilcgefonfh)
+
+[Resizer](http://codebomber.com/jquery/resizer/)
 
 ### Analisi della pagina alle basse risoluzioni
 L'approccio mobile first (o mobile up) è quello che parte dalla progettazione della pagina alle basse risoluzioni per vedere come si comporta il contenuto.
+
+
 
 #### Step 1. Posizionarsi sul ramo responsive-dev
 ```
