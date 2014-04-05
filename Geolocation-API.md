@@ -1,4 +1,4 @@
-### Obiettivo del lab: lavorare con tutte le informazioni sulla geolocalizzazione.
+### Obiettivo del lab: lavorare con le informazioni sulla geolocalizzazione.
 
 #### Step 1. Cambiamo la release di sviluppo
 
@@ -34,7 +34,8 @@ Nella nostra nuova pagina, che possiamo realizzare copiando index.html in compan
 
 #### Step 3. Lavoriamo con le HTML5 Geolocation API
 
-Apriamo il file js/company.js, ed aggiungiamo una nuova funzione che inizializza l'applicazione.
+Apriamo il file js/company.js, ed aggiungiamo una nuova funzione per la nostra pagina web.
+
 ```
 #! Javascript
 /* Comincia la nostra applicazione */
@@ -50,16 +51,29 @@ if(navigator.geolocation) {
 }
 ```
 
-Inseriamo all'interno del "if" il codice per caricare le informazioni sulla geolocalizzazione dell'utente che sta visitando la pagina.
+Inseriamo all'interno del "if" il codice per caricare le informazioni sulla geolocalizzazione dell'utente che sta visitando la pagina utilizzando la funzione:
 
+```
+navigator.geolocation.getCurrentPosition(
+   function(position) {
+      //inserire il codice per aggiornare gli elementi della pagina
+   },
+   function(error){
+      alert('error reported' + error);
+   }, {
+      enableHighAccuracy: true,
+      timeout : 30000
+   }
+);
+```
 
 
 #### Step 4. Modifichiamo il DOM
 A questo punto possiamo cambiare il dom del nostro file company.html per ospitare le informazioni che ci arrivano dall'oggetto geolocation.
  
-All'interno della <section class="main_section"></section> lasciamo un solo article e rimuoviamo tutto il resto.
+All'interno della <section class="main_section"></section> lasciamo un solo <article>, rimuoviamo tutto il resto.
 
-All'interno del nostro article aggiungiamo dei div specificando una classe per ognuno di questi attributi:
+All'interno del nostro <article> aggiungiamo dei div specificando una classe/id per ognuno di questi attributi:
 * accuracy
 * altitude
 * altitudeAccuracy
@@ -69,6 +83,13 @@ All'interno del nostro article aggiungiamo dei div specificando una classe per o
 * speed
 
 
-> Ricorda di inizializzare la funzione loadDemo() al document.ready per vedere il risultato in pagina.
+A questo punto all'interno della funzione javascript possiamo utilizzare jquery per popolare la nostra pagina web con le informazioni che ci arrivano dall'oggetto position.
+
+> Quando sei pronto per fare il primo test, ricorda di aggiungere in fondo al tuo company.js il comando per inizializzare tutta la funzione appena creata.
+
+ ```
+/* Inizializzazione del codice */
+loadDemo();
+```
 
 #### Step 4. Integriamo le Google API
