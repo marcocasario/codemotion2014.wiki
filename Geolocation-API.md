@@ -28,8 +28,9 @@ Aggiungiamo i nuovi file al progetto:
 * company.html
 * js/company.js
 
-Aggiungiamo quindi il link al nuovo file del nostro file index.html.
-Nella nostra nuova pagina, che possiamo realizzare copiando index.html in company.html includiamo il caricamento della libreria js/company.js.
+Aggiungiamo quindi il nuovo collegamento alla pagina company.html nel menù della nostra index.html.
+
+Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/company.js.
 
 
 #### Step 3. Lavoriamo con le HTML5 Geolocation API
