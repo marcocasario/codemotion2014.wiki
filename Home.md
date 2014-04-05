@@ -1,8 +1,7 @@
 Lista esercitazioni: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javascript and NodeJs
 
 * [Bootsrap](bootstrap)
-* [Responsive Markup](Responsive_Markup)
-* [Communication API](Communication_API)
+* [Responsive Markup](RWD-Responsive-Web-Design)
 * [Geolocation API](Geolocation_API)
 * [Webstorage API](Webstorage API)
 * [Websocket API](Websocket API)
