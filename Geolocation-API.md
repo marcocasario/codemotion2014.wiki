@@ -94,6 +94,17 @@ All'interno del nostro <article> aggiungiamo dei div specificando una classe/id 
 * longitude
 * speed
 
+```
+<article class="article clearfix">
+<div class="left">Accuracy: </div><div class="accuracy right">0</div><br>
+<div class="left">Altitude: </div><div class="altitude right">0</div><br>
+<div class="left">Altitude Accuracy: </div><div class="altitudeAccuracy right">0</div><br>
+<div class="left">Heading: </div><div class="heading right">0</div><br>
+<div class="left">Latitude: </div><div class="latitude right">0</div><br>
+<div class="left">Longitude: </div><div class="longitude right">0</div><br>
+<div class="left">Speed: </div><div class="speed right">0</div>
+</article>
+```
 
 A questo punto all'interno della funzione javascript possiamo utilizzare jquery per popolare la nostra pagina web con le informazioni che ci arrivano dall'oggetto position.
 
