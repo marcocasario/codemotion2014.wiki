@@ -16,8 +16,10 @@ A questo punto possiamo aggiornare il nostro progetto con il nuovo step
 # git checkout responsive
 ```
 
-> facciamo ripartire il server
-> per fermare l'istanza precedente, possiamo premere la combinazione di tasti 'CTRL+C' direttamente all'interno della shell in cui.
+> facciamo ripartire il server!
+>
+> per fermare l'istanza precedente, premi 'CTRL+C'.
+
 
 #### Step 2. Nuovi file del progetto
 
@@ -26,7 +28,7 @@ Aggiungiamo i nuovi file al progetto:
 * company.html
 * js/company.js
 
-Aggiungiamo quindi il link al nuovo file direttamente nel menù del nostro file index.html.
+Aggiungiamo quindi il link al nuovo file del nostro file index.html.
 Nella nostra nuova pagina, che possiamo realizzare copiando index.html in company.html includiamo il caricamento della libreria js/company.js.
 
 
@@ -48,7 +50,9 @@ if(navigator.geolocation) {
 }
 ```
 
-Inseriamo all'interno del controllo il codice per caricare le informazioni sulla geolocalizzazione dell'utente che sta visitando la pagina.
+Inseriamo all'interno del "if" il codice per caricare le informazioni sulla geolocalizzazione dell'utente che sta visitando la pagina.
+
+
 
 #### Step 4. Modifichiamo il DOM
 A questo punto possiamo cambiare il dom del nostro file company.html per ospitare le informazioni che ci arrivano dall'oggetto geolocation.
