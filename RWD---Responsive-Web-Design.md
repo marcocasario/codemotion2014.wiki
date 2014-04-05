@@ -160,10 +160,12 @@ A questo punto basta sistemare i margini degli elementi che non si comportano co
 
   #aside { width: 300px; float: none; padding: 20px 10px; border-left: none; border-top: 1px solid #ccc; }
   #aside .callout_text { float: none; width: 300px; margin-top: 30px; }
-  #aside .callout_text li { margin: 30px 0; }
+  #aside .callout_text li { margin: 30px 20px; }
   #aside .callout_images { display: none; }
 
-  #footer { width: 300px; }
+  #footer { width: 300px; padding: 30px 10px; text-align: center; }
+  #footer .copy { float: none; margin-bottom: 20px; }
+  #footer .privacy { float: none; }
 
   #header #nav .menu { display: block; visibility: visible; width: 34px; height: 24px; background: url('../img/menu.png') center center no-repeat; position: absolute; top: 30px; right: 10px; text-indent: -9999px; } 
 }
