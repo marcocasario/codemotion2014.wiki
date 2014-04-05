@@ -36,11 +36,11 @@ Aprire nel browser all'indirizzo: http://localhost:8888
 Aprire il codice sorgente e studiare velocemente la struttura semantica della pagina. 
 Analizzare come la pagina si comporta all'interno del browser.
 
-#### Step 2. Lanciare il mediaQuery bookmarklet
+#### Step 3. Lanciare il mediaQuery bookmarklet
 
 Lanciare il bookmarklet. Comparirà un box in alto a sinistra con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
 
-### Step 3. Studiare il comportamento alle basse risoluzioni
+### Step 4. Studiare il comportamento alle basse risoluzioni
 
 Portarsi alla risoluzione più bassa (almeno 400px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool.
 
@@ -49,6 +49,6 @@ Definire quindi i seguenti punti
 * qual'è il suo comportamento.
 * come si deve disporre il contenuto.
 
-#### Step 4. Implementiamo il comportamento desiderato del contenuto alle basse risoluzioni
+#### Step 5. Implementiamo il comportamento desiderato del contenuto alle basse risoluzioni
 
 Si comincia con la progettazione della prima media query, quella che definirà come il cotnenuto dovrà disporsi nella viewport del browser.
