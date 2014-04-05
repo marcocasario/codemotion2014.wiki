@@ -97,4 +97,31 @@ loadDemo();
 ### Integriamo le Google API
 
 
-Step 1.
+#### Step 1. Includiamo le librerie
+
+
+
+
+
+#### Step 2. Predisposizione dell'area per far ospitare la mappa
+
+
+
+
+
+#### Step 3. Utilizzo delle librerie
+
+
+
+
+
+
+> Salva ed aggiorna la pagina http://localhost:8888
+
+#### Step 4. Aggiungiamo il percorso per raggiungere la sede
+
+
+
+
+
+> Salva ed aggiorna la pagina http://localhost:8888
