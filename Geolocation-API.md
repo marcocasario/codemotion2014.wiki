@@ -249,3 +249,6 @@ Come ultimo passaggio, dopo la definizione del nostro primo marker, possiamo ric
 ```
 
 > Salva ed aggiorna la pagina http://localhost:8888
+
+Il risultato dovrebbe essere molto simile a questo:
+![mapwithstreet](https://cloud.githubusercontent.com/assets/281553/2623212/ff26c20e-bcdf-11e3-93f4-bbdf2fcabf2f.png)
