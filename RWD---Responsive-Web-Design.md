@@ -76,3 +76,52 @@ Definire quindi i seguenti punti
 #### Step 5. Implementiamo il comportamento desiderato del contenuto alle basse risoluzioni
 
 Si comincia con la progettazione della prima media query, quella che definirà come il cotnenuto dovrà disporsi nella viewport del browser.
+
+### Applichiamo le media query per smartphone
+
+Stiamo usando l'approccio Mobile First (o Mobile Up) e partiamo quindi dalla risoluzione più bassa.La prima media query che vogliamo intercettare è quella che scatta dalla risoluzione più bassa alla risoluzione massima di 479px.
+
+#### Step 1. Cominciamo inserendo alla fine del file style.css il blocco che mi permette di definire gli statement CSS per la media query:
+```
+/***** Media Queries *****/
+/* Small screen */
+@media only screen and (max-width: 479px) { 
+
+}
+```
+
+Al suo interno cominciamo ad implementare le istruzioni per definire il comportamento dei componenti principali:
+
+* container
+* header
+* main_section
+* aside
+* footer
+
+#### Step 2. Specifichiamo al suo interno le seguenti proprietà
+
+Una volta aggiunta la media query che scatterà non appena la risoluzione andrà sotto i 479px, posso comunicare cosa dovrà accadere.
+
+Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli elementi renderizzati uno sotto l'altro. Cominciamo nascondendo gli elementi come menù e banner che non devono essere visualizzati da uno device come lo smartphone applicando il "display:none;"
+
+```
+#header #nav ul { display: none; }
+.banner_section { display: none; }
+```
+
+>Salva ed aggiorna la pagina
+>http://localhost:8888
+
+### Step 3. Definiamo per tutti i box principali la nuova dimensione ed i nuovi margini da usare:
+
+```
+.left { float: none; }
+.right { float: none; }
+#container { width: 320px; box-shadow: none; }
+#header { width: 300px; height: 80px; padding: 0 10px; }
+.main_section { width: 320px; float: none; padding: 20px 0; }
+#aside { width: 300px; float: none; padding: 20px 10px; border-left: none; border-top: 1px solid #ccc; }
+#footer { width: 300px; padding: 30px 10px; text-align: center; }
+```
+
+A questo punto basta sistemare i margini degli elementi che non si comportano correttamente per avere una pagina omogenea, visualizzata correttamente all'interno del nostro browser.
