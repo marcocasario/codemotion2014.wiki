@@ -92,4 +92,9 @@ A questo punto all'interno della funzione javascript possiamo utilizzare jquery 
 loadDemo();
 ```
 
-#### Step 4. Integriamo le Google API
+> Salva ed aggiorna la pagina http://localhost:8888
+
+### Integriamo le Google API
+
+
+Step 1.
