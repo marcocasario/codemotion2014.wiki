@@ -37,6 +37,11 @@ Aggiungiamo quindi il nuovo collegamento alla pagina company.html nel menù dell
 
 Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/company.js.
 
+```
+#!html @company.html
+<script src="js/main.js"></script>
+<script src="js/company.js"></script>
+```
 
 #### Step 3. Lavoriamo con le HTML5 Geolocation API
 
