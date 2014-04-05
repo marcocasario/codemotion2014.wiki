@@ -30,6 +30,11 @@ Aggiungiamo i nuovi file al progetto:
 
 Aggiungiamo quindi il nuovo collegamento alla pagina company.html nel menù della nostra index.html.
 
+```
+#!html @index.html
+<li><a href="company.html" title="Company">Company</a></li>
+```
+
 Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/company.js.
 
 
