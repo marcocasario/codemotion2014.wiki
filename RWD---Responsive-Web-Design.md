@@ -131,7 +131,8 @@ A questo punto basta sistemare i margini degli elementi che non si comportano co
 
 #### Step 4. Di seguito il blocco completo con tutte le informazioni necessarie per il corretto funzionamento:
 ```
-body { background: #333; }
+@media only screen and (max-width: 479px) { 
+  body { background: #333; }
 
   .left { float: none; }
   .right { float: none; }
@@ -165,4 +166,5 @@ body { background: #333; }
   #footer { width: 300px; }
 
   #header #nav .menu { display: block; visibility: visible; width: 34px; height: 24px; background: url('../img/menu.png') center center no-repeat; position: absolute; top: 30px; right: 10px; text-indent: -9999px; } 
+}
 ```
