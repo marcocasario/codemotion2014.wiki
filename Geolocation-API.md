@@ -48,7 +48,7 @@ Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html 
 Apriamo il file js/company.js, ed aggiungiamo una nuova funzione per la nostra pagina web.
 
 ```
-/* Javascript @company.js */
+/* @company.js */
 /* Comincia la nostra applicazione */
 function loadDemo() {
 
@@ -57,7 +57,7 @@ function loadDemo() {
 
 A questo punto controlliamo che il browser supporti le Geolocation API controllando se il nostro oggetto è valorizzato:
 ```
-/* Javascript @company.js */
+/* @company.js */
 if(navigator.geolocation) {
 }
 ```
@@ -65,7 +65,7 @@ if(navigator.geolocation) {
 Inseriamo all'interno del "if" il codice per caricare le informazioni sulla geolocalizzazione dell'utente che sta visitando la pagina utilizzando la funzione:
 
 ```
-/* Javascript @company.js */
+/* @company.js */
 navigator.geolocation.getCurrentPosition(
    function(position) {
       //inserire il codice per aggiornare gli elementi della pagina
@@ -119,10 +119,9 @@ $('.latitude').html( position.coords.latitude );
 $('.longitude').html( position.coords.longitude );
 ```
 
-> Quando sei pronto per fare il primo test, ricorda di aggiungere in fondo al tuo company.js il comando per inizializzare tutta la funzione appena creata.
-
+Quando sei pronto per fare il primo test, ricorda di aggiungere in fondo al tuo company.js il comando per inizializzare tutta la funzione appena creata.
  ```
-/* Javascript @company.js */
+/* @company.js */
 /* Inizializzazione del codice */
 loadDemo();
 ```
@@ -134,22 +133,72 @@ loadDemo();
 
 #### Step 1. Includiamo le librerie
 
+Includiamo la libreria nel file company.html
+```
+<!-- Google Maps: change key to be your site's ID. -->
+<script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC3nvub6YdbJZLIKdNjcVDfh2vPbI60vus&sensor=false"></script>
+```
 
+Per funzionare, le api di google hanno bisogno di una chiave, in questo caso ne è stata generata una generica che trovi già all'interno del codice.
 
 
 
 #### Step 2. Predisposizione dell'area per far ospitare la mappa
 
+rimuoviamo il tag figure con tutto il suo contenuto dal banner centrale:
+```
+<section id="map-canvas" class="map_section">
+   
+</section>
+```
 
-
+quindi aggiungiamo una nuova regola all'interno del nostro css:
+```
+.map_section { width: 880px; background: #fff url('../img/loader.gif') center center no-repeat; border-bottom: 1px solid #ccc; padding: 0 40px; height: 440px;}
+```
 
 
 #### Step 3. Utilizzo delle librerie
 
+Aggiungiamo una nuova funzione "loadMap" all'interno del nostro file company.js, questa funzione avrà lo scopo di richiedere le informazioni direttamente al servizio google maps e di restituirci la cartina con la nostra posizione direttamente all'interno del div "banner_section".
+
+```
+/* @company.js */
+function loadMap(lon,lat){
+  var myLatlng = new google.maps.LatLng(lat,lon),
+  bound = new google.maps.LatLngBounds(),
+  mapOptions = {},
+  map = {};
 
 
+  bound.extend( myLatlng ),
 
+  mapOptions = {
+      center: bound.getCenter(),
+      zoom: 12,
+  };
 
+  map = new google.maps.Map(document.getElementById("map-canvas"),
+    mapOptions);
+
+}
+```
+
+A questo punto non ci resta che aggiungere il marker che indica all'interno della mappa dove ci troviamo!
+Aggiungendo queste poche righe dopo la ri-definizione dell'oggetto map comparirà il marker nativo di google.
+
+```
+/* @compan.js => loadMap() */
+map = new google.maps.Map(document.getElementById("map-canvas"),
+    mapOptions);
+
+new google.maps.Marker({
+      position: myLatlng,
+      map: map,
+      title:"Sono qui!",
+      animation: 'bounce'
+    });
+```
 
 > Salva ed aggiorna la pagina http://localhost:8888
 
