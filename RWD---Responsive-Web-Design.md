@@ -170,3 +170,6 @@ A questo punto basta sistemare i margini degli elementi che non si comportano co
   #header #nav .menu { display: block; visibility: visible; width: 34px; height: 24px; background: url('../img/menu.png') center center no-repeat; position: absolute; top: 30px; right: 10px; text-indent: -9999px; } 
 }
 ```
+
+#### Step 5. Procedere utilizzando lo stesso approccio per la parte le media queries su tablet.
+
