@@ -109,19 +109,60 @@ Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli ele
 .banner_section { display: none; }
 ```
 
->Salva ed aggiorna la pagina
->http://localhost:8888
+> Salva ed aggiorna la pagina per analizzare i cambiamenti
+> http://localhost:8888
 
-### Step 3. Definiamo per tutti i box principali la nuova dimensione ed i nuovi margini da usare:
+#### Step 3. Definiamo per gli elementi la nuova dimensione e gli allineamenti da rispettare:
 
 ```
 .left { float: none; }
 .right { float: none; }
-#container { width: 320px; box-shadow: none; }
-#header { width: 300px; height: 80px; padding: 0 10px; }
-.main_section { width: 320px; float: none; padding: 20px 0; }
-#aside { width: 300px; float: none; padding: 20px 10px; border-left: none; border-top: 1px solid #ccc; }
-#footer { width: 300px; padding: 30px 10px; text-align: center; }
+#container { width: 320px;  }
+#header { width: 300px; height: 80px; }
+.main_section { width: 320px; float: none; }
+#aside { width: 300px; float: none;  }
+#footer { width: 300px; padding: 30px 10px;  }
 ```
 
+> Salva ed aggiorna la pagina
+> http://localhost:8888
+
 A questo punto basta sistemare i margini degli elementi che non si comportano correttamente per avere una pagina omogenea, visualizzata correttamente all'interno del nostro browser.
+
+#### Step 4. Di seguito il blocco completo con tutte le informazioni necessarie per il corretto funzionamento:
+```
+body { background: #333; }
+
+  .left { float: none; }
+  .right { float: none; }
+  
+  #header { width: 300px; height: 80px; padding: 0 10px; }
+  #header .logo { background: url('../img/logo_small.png') center center no-repeat; width: 130px; height: 42px; text-indent: -9999px; float: left; margin: 0 auto; float: none; padding-top: 40px; }
+  #header #nav ul { display: none; }
+
+  .banner_section { display: none; }
+
+  #container { width: 320px; }
+  #header { width: 300px; height: 80px; }
+  
+  .main_section { width: 320px; float: none; padding: 20px 0; }
+  .main_section .article { border-bottom: 1px solid #ccc; margin-bottom: 40px; padding: 0 10px 40px; }
+  .main_section .article .figure { display: none; }
+  .main_section .article h1 { width: 300px; float: none; }
+  .main_section .article p { width: 300px; float: none; }
+
+  .main_section .form_box { padding: 0 10px; }
+  .main_section .form_box .input { width: 208px; }
+  .main_section .form_box .textarea { width: 248px; }
+  .main_section .form_box .submit { width: 298px; float: none; }
+
+
+  #aside { width: 300px; float: none; padding: 20px 10px; border-left: none; border-top: 1px solid #ccc; }
+  #aside .callout_text { float: none; width: 300px; margin-top: 30px; }
+  #aside .callout_text li { margin: 30px 0; }
+  #aside .callout_images { display: none; }
+
+  #footer { width: 300px; }
+
+  #header #nav .menu { display: block; visibility: visible; width: 34px; height: 24px; background: url('../img/menu.png') center center no-repeat; position: absolute; top: 30px; right: 10px; text-indent: -9999px; } 
+```
