@@ -10,6 +10,8 @@ Git tiene traccia di tutte le modifiche fatte, quindi per cambiare ramo dobbiamo
 # git checkout *
 ```
 
+> Se vuoi mantenere le modifiche fatte, clona il progetto in una nuova cartella!
+
 A questo punto possiamo aggiornare il nostro progetto con il nuovo step
 ```
 # !bash
