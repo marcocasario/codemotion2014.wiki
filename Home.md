@@ -2,7 +2,7 @@ Lista esercitazioni: Upgrading the Responsive Web Apps Development with HTML5, C
 
 * [Bootsrap](bootstrap)
 * [Responsive Markup](RWD-Responsive-Web-Design)
-* [Geolocation API](Geolocation_API)
+* [Geolocation API](Geolocation-API)
 * [Webstorage API](Webstorage API)
 * [Websocket API](Websocket API)
 * [Demo: Realtime chat with Websocket and NodeJS]
