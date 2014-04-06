@@ -380,6 +380,34 @@ if (tests.dnd) {
 }
 ```
 
+Ed ecco il risultato che dovremmo ottenere:
+![uploadfile](https://cloud.githubusercontent.com/assets/281553/2625495/0c0802ec-bd9b-11e3-8907-80329585f1c8.png)
+
 ***
 ### Networking API
 #### Step 1. 
+
+Aggiungiamo una nuova funzione che sarà richiamata al cambio di stato delle interfacce di rete.
+```
+/* NET API */
+function changeNetworkStatus(){
+  if (navigator.onLine) {
+    hide($('.save'));
+    show($('.submit'));
+  }else{
+    hide($('.submit'));
+    show($('.save'));
+  }
+}
+window.addEventListener("offline", function(e) {
+  changeNetworkStatus();
+});
+window.addEventListener("online", function(e) {
+  changeNetworkStatus();
+});
+```
+
+Richiamiamo la funzione anche all'apertura della pagina web.
+```
+changeNetworkStatus();
+```
