@@ -26,6 +26,7 @@ A questo punto possiamo aggiornare il nostro progetto con il nuovo step
 ***
 
 ### Webstorage API
+
 #### Step 1. Nuovi file del progetto
 js/contact.js
 contact.html
@@ -132,7 +133,7 @@ function isNotNull( value ){
 ```
 
 
-#### L'oggetto userModel()
+#### Step 3. Iplementiamo l'oggetto userModel()
 
 Aggiungiamo la seconda funzione al file contact.js
 ```
@@ -169,7 +170,7 @@ function UserModel(  ) {
 }
 ```
 
-#### Funzione saveLocalstorageData( )
+#### Step 4. Aggiungiamo la funzione saveLocalstorageData( )
 
 Aggiungiamo la terza funzione al file contact.js
 
@@ -196,7 +197,7 @@ $('#form').submit(saveUser);
 ![risultatowebstorage](https://cloud.githubusercontent.com/assets/281553/2625042/6c378918-bd77-11e3-94dd-2394e4ef7497.png)
 
 
-#### Recupero dei dati
+#### Step 5. Recupero dei dati
 Una volta salvati i dati, quando rientriamo all'interno del form ancora non vengono recuperati.
 
 Per recuperare i dati è molto semplice:
@@ -217,7 +218,7 @@ function setFormData (){
     //recuperiamo le informazioni dal datamodel
     var data = userModel.getData();
     //se l'oggetto è valorizzato aggiungiamo i valori agli input del nostro form
-    if (isNotNull( data )) {
+    if (!isNotNull( data )) {
         $('#firstname').val( data.firstname );
         $('#email').val( data.email );
         $('#born').val( data.born );
@@ -236,9 +237,148 @@ $('#form').submit(saveUser);
 
 ***
 ### Communication API
-#### Step 1. 
+#### Step 1.  Aggiungiamo i nuovi oggetti all'interno del form:
+```
+<fieldset class="fieldset">
+    <ol>
+        <li class="left" id="upload">
+            <label class="label" for="fileupload">Allega la tua foto</label><br>
+            <div id="holder"></div> 
+            <p id="upload" class="hidden"><label>Drag & drop non supportato, ma puoi comunque inviare la tua foto:<br><input type="file" id="fileupload" name="fileupload"></label></p>
+            <p id="filereader">File API & FileReader API non supportati</p>
+            <p id="formdata">XHR2's FormData non è supportato</p>
+            <p id="progress">XHR2's upload progress non supportato</p>
+            <p>Trasferimento: <progress id="uploadprogress" min="0" max="100" value="0">0</progress></p>
+            <p>Trascina e rilascia un'immagine dal tuo desktop nell'area tratteggiata.</p>
+        </li>
+    </ol>
+</fieldset>
+
+All'interno del codice troviamo un nuovo fieldset che serve per ospitare il drag&drop.
+L'elemento più importante è holder, questa sarà l'area visibile dall'utente dove poter rilasciare l'oggetto trascinato dal proprio browser.
+Gli altri elementi servono per effettuare dei test lato javascript e mostrare i rispettivi messaggi, diversi in base al browser che stiamo usando.
 
 
+```
+Aggiungiamo i nuovi stili al nostro file css:
+```
+/* Contact Page */
+#holder { border: 10px dashed #ccc; min-height: 150px; margin: 20px auto;}
+#holder.hover { border: 10px dashed #0c0; }
+#holder img { display: block; margin: 10px auto; }
+#holder p { margin: 10px; font-size: 14px; }
+```
+
+
+#### Step 2. Aggiungiamo il codice javascript
+il primo passaggio necessario è quello di aggiungere tutti i riferimenti agli oggetti html 
+
+```
+var holder = document.getElementById('holder'),
+  tests = {
+    filereader: typeof FileReader != 'undefined',
+    dnd: 'draggable' in document.createElement('span'),
+    formdata: !!window.FormData,
+    progress: "upload" in new XMLHttpRequest
+  }, 
+  support = {
+    filereader: document.getElementById('filereader'),
+    formdata: document.getElementById('formdata'),
+    progress: document.getElementById('progress')
+  },
+  acceptedTypes = {
+    'image/png': true,
+    'image/jpeg': true,
+    'image/gif': true
+  },
+  progress = document.getElementById('uploadprogress'),
+  fileupload = document.getElementById('upload');
+```
+
+
+Aggiungiamo quindi il codice che avrà il compito di controllare le funzionalità del browser
+```
+"filereader formdata progress".split(' ').forEach(function (api) {
+  if (tests[api] === false) {
+    support[api].className = 'fail';
+  } else {
+    // FFS. I could have done el.hidden = true, but IE doesn't support
+    // hidden, so I tried to create a polyfill that would extend the
+    // Element.prototype, but then IE10 doesn't even give me access
+    // to the Element object. Brilliant.
+    support[api].className = 'hidden';
+  }
+});
+```
+
+
+#### Step 3. lettura ed upload dell'immagine
+```
+function readfiles(files) {
+    debugger;
+    var formData = tests.formdata ? new FormData() : null;
+    for (var i = 0; i < files.length; i++) {
+      if (tests.formdata) formData.append('file', files[i]);
+      previewfile(files[i]);
+    }
+    // now post a new XHR request
+    if (tests.formdata) {
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', 'http://comtaste.com/codemotion/upload_file.php');
+      xhr.onload = function() {
+        progress.value = progress.innerHTML = 100;
+      };
+      if (tests.progress) {
+        xhr.upload.onprogress = function (event) {
+          if (event.lengthComputable) {
+            var complete = (event.loaded / event.total * 100 | 0);
+            progress.value = progress.innerHTML = complete;
+          }
+        }
+      }
+      xhr.send(formData);
+    }
+}
+```
+
+Implementiamo il codice per creare l'anteprima da mostrare all'utente:
+```
+function previewfile(file) {
+  if (tests.filereader === true && acceptedTypes[file.type] === true) {
+    var reader = new FileReader();
+    reader.onload = function (event) {
+      var image = new Image();
+      image.src = event.target.result;
+      image.width = 250; // a fake resize
+      holder.appendChild(image);
+    };
+
+    reader.readAsDataURL(file);
+  }  else {
+    holder.innerHTML += '<p>Uploaded ' + file.name + ' ' + (file.size ? (file.size/1024|0) + 'K' : '');
+    console.log(file);
+  }
+}
+```
+
+
+Come ultimo passaggio, aggiungiamo l'evento:
+```
+if (tests.dnd) { 
+  holder.ondragover = function () { this.className = 'hover'; return false; };
+  holder.ondragend = function () { this.className = ''; return false; };
+  holder.ondrop = function (e) {
+    this.className = '';
+    e.preventDefault();
+    readfiles(e.dataTransfer.files);
+  }
+} else {
+  fileupload.className = 'hidden';
+  fileupload.querySelector('input').onchange = function () {
+    readfiles(this.files);
+  };
+}
+```
 
 ***
 ### Networking API
