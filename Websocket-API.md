@@ -12,6 +12,15 @@ Obiettivo del lab: realizzare una chat utilizzando le Websocket API di HTML5 e n
 
 
 ### Il server
+La versione del server realizzato in node js, in questo esercizio deve essere modificata.
+La prima versione rispondeva alla porta indicata oppure alla porta 8888.
+In questo caso dobbiamo creare una nuova porta, che ci consenta di aprire una connessione websocket con il client che apre la pagina web.
+
+Installiamo il componente node.js da command line utilizzando il gestore dei pacchetti di nodejs:
+```
+# npm install nodejs-websocket
+```
+
 ```
 var http = require("http"),
     url = require("url"),
