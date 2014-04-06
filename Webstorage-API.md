@@ -184,19 +184,48 @@ function saveLocalstorageData( ){
 ```
 
 
-A questo punto non ci resta che inizializzare il nostro oggetto UserModel
+A questo punto non ci resta che inizializzare il nostro oggetto UserModel ed aggiungere un evento al submit del form.
 ```
+//inizializziamo il modello
 var userModel = new UserModel;
-```
-
-Aggiungiamo tramite jQuery l'evento al submit del form nel nostro file contact.js.
-```
+//aggiungiamo l'evento al submit
 $('#form').submit(saveUser);
 ```
 
 > in chrome apriamo i Developer Tools, facciamo click sulla scheda Resources. il risultato dovrebbe essere molto simile a questo:
 ![risultatowebstorage](https://cloud.githubusercontent.com/assets/281553/2625042/6c378918-bd77-11e3-94dd-2394e4ef7497.png)
 
+
+#### Recupero dei dati
+Una volta salvati i dati, quando rientriamo all'interno del form ancora non vengono recuperati.
+
+Per recuperare i dati è molto semplice:
+
+Creiamo una nuova funzione, che sarà richiamata ogni volta al caricamento della pagina:
+```
+function getUser (){
+    //richiediamo i dati all'oggetto e popoliamo il model
+    var response = localStorage.getItem('userData');
+    userModel.setData( JSON.parse(response) );
+    setFormData( userModel );
+}
+```
+
+Aggiungiamo la funzione che si occupa quindi di popolare il form direttamente dai localStorage.
+```
+function setFormData (){
+    //recuperiamo le informazioni dal datamodel
+    var data = userModel.getData();
+    //se l'oggetto è valorizzato aggiungiamo i valori agli input del nostro form
+    if (!isNotNull( data )) {
+        $('#firstname').val( data.firstname );
+        $('#email').val( data.email );
+        $('#born').val( data.born );
+        $('#topic').val( data.topic );
+        $('#note').val( data.note );
+    }
+}
+```
 
 ***
 ### Communication API
