@@ -16,11 +16,16 @@ La versione del server realizzato in node js, in questo esercizio deve essere mo
 La prima versione rispondeva alla porta indicata oppure alla porta 8888.
 In questo caso dobbiamo creare una nuova porta, che ci consenta di aprire una connessione websocket con il client che apre la pagina web.
 
+####  Il nuovo componente node.js
 Installiamo il componente node.js da command line utilizzando il gestore dei pacchetti di nodejs:
 ```
 # npm install nodejs-websocket
 ```
 
+####  Il nuovo server.js
+
+Installato il componente possiamo concentrarci sulla parte server
+Di seguito il codice da sostituire all'interno del file server.js (oppure crea un nuovo file)
 ```
 var http = require("http"),
     url = require("url"),
@@ -105,3 +110,21 @@ function broadcast(str) {
 }
 console.log("Static file server running at\n  => http://localhost:" + port + "/\nCTRL + C to shutdown");
 ```
+
+#### Analizziamo il codice del nostro nuovo server:
+Il nuovo codice che consente l'utilizzo della connessione websocket è facilmente individuabile.
+ws.createServer crea un nuovo server ed istanzia i parametri utilizzati dal nostro server.
+
+Inizializza il nickname a null, successivamente si mette in ascolto sui diverti tipi di eventi (un elenco completo lo puoi trovare [all'indirizzo del plugin](https://github.com/sitegui/nodejs-websocket) )
+
+Il funzionamento è molto semplice, nella prima connessione il server si aspetta il nickname, quindi il primo messaggio che la nostra pagina web dovrà inviare al server sarà il nickname scelto dall'utente.
+
+Successivamente ogni messaggio inviato dal client sarà il messaggio da inviare in broadcast a tutti gli utenti collegati.
+
+Gli altri due tipi di stati accettati dalla nostra versione del server sono:
+Close, per gestire l'uscita dell'utente e error in caso di errore imprevisto.
+
+
+### Il codice della nostra pagina helpdesk
+
+
