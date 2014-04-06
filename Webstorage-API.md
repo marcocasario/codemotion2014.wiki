@@ -18,7 +18,7 @@ A questo punto possiamo aggiornare il nostro progetto con il nuovo step
 # git checkout geolocation
 ```
 
-> facciamo ripartire il server!
+> facciamo partire il server!
 >
 > per fermare l'istanza precedente, premi 'CTRL+C'.
 
@@ -30,7 +30,7 @@ A questo punto possiamo aggiornare il nostro progetto con il nuovo step
 js/contact.js
 contact.html
 
-Aggiungiamo quindi il nuovo collegamento alla pagina contact.html nel menù della nostra index.html e del nostro file company.html.
+Se non esiste aggiungiamo il nuovo collegamento alla pagina contact.html nel menù della nostra index.html e del nostro file company.html.
 
 ```
 <!-- @index.html/company.html -->
@@ -52,61 +52,56 @@ La nostra pagina dei contatti deve contenere nella parte centrale solo il form p
 Aggiungiamo se non è presente in pagina il form:
 ```
 <form id="form" class="form_box">
-                    <fieldset class="fieldset">
-                        <ol>
-                            <li class="left">
-                                <label class="label" for="firstname">Name *</label><br>
-                                <input class="input" id="firstname" name="firstname" type="text" placeholder="First and last name" required autofocus>
-                            </li>
-                            <li class="right">
-                                <label class="label" for="email">Email *</label><br>
-                                <input class="input" id="email" name="email" type="email" placeholder="example@domain.com" required>
-                            </li>
-                        </ol>
-                    </fieldset>
-                    <fieldset class="fieldset">
-                        <ol>
-                            <li class="left">
-                                <label class="label" for="born">Date of birth *</label><br>
-                                <input class="input" id="born" name="born" type="date" min="1959-01-01" max="2010-01-01" required>
-                            </li>
-                            <li class="right">
-                                <label class="label" for="topic">Topic *</label><br>
-                                <input class="input" id="topic" name="topic" type="text" list="topic_list" required>
-                                <datalist id="topic_list">
-                                    <option>help</option>
-                                    <option>job</option>
-                                    <option>info</option>
-                                    <option>thanks</option>
-                                </datalist>
-                            </li>
-                        </ol>
-                    </fieldset>
-                    <fieldset class="fieldset">
-                        <ol>
-                            <li class="left">
-                                <label class="label" for="note">Note *</label><br>
-                                <textarea class="textarea" id="note" name="note" rows="5" required></textarea>
-                            </li>
-                        </ol>
-                    </fieldset>
+    <fieldset class="fieldset">
+        <ol>
+            <li class="left">
+                <label class="label" for="firstname">Name *</label><br>
+                <input class="input" id="firstname" name="firstname" type="text" placeholder="First and last name" required autofocus>
+            </li>
+            <li class="right">
+                <label class="label" for="email">Email *</label><br>
+                <input class="input" id="email" name="email" type="email" placeholder="example@domain.com" required>
+            </li>
+        </ol>
+    </fieldset>
+    <fieldset class="fieldset">
+        <ol>
+            <li class="left">
+                <label class="label" for="born">Date of birth *</label><br>
+                <input class="input" id="born" name="born" type="date" min="1959-01-01" max="2010-01-01" required>
+            </li>
+            <li class="right">
+                <label class="label" for="topic">Topic *</label><br>
+                <input class="input" id="topic" name="topic" type="text" list="topic_list" required>
+                <datalist id="topic_list">
+                    <option>help</option>
+                    <option>job</option>
+                    <option>info</option>
+                    <option>thanks</option>
+                </datalist>
+            </li>
+        </ol>
+    </fieldset>
+    <fieldset class="fieldset">
+        <ol>
+            <li class="left">
+                <label class="label" for="note">Note *</label><br>
+                <textarea class="textarea" id="note" name="note" rows="5" required></textarea>
+            </li>
+        </ol>
+    </fieldset>
 
-                    <fieldset class="fieldset">
-                        <button class="submit" type=submit>Send</button>
-                    </fieldset>
-                </form>
+    <fieldset class="fieldset">
+        <button class="submit" type=submit>Send</button>
+    </fieldset>
+</form>
 ```
 
-Rimuoviamo tutto il resto degli oggetti superflui presenti nella "main_section".
-
-
-Aggiungiamo nel nostro file contact.js l'evento al submit del form.
-```
-$('#form').submit(saveUser);
-```
+> Rimuoviamo tutto il resto degli oggetti superflui presenti nella "main_section".
 
 Implementiamo quindi la nuova funzione saveUser:
 ```
+/* Gestisce il salvataggio al click dell'utente sul tasto send del form */
 function saveUser (e){
     e.preventDefault();
     //se i dati vengono popolati con successo, inviamo la richiesta al servizio
@@ -116,40 +111,57 @@ function saveUser (e){
 }
 ```
 
-La funzione saveUser, richiamata al click sul tasto send, richiama la funzione saveUser() che richiama due funzioni:
+La funzione saveUser, richiamata al click sul tasto send, richiama la funzione saveUser() che a sua volta richiama altre due funzioni:
 
 userModel.setData();
 saveLocalStorageData();
 
-> e.preventDefault() serve solo per bloccare le azioni di default della pagina. in alcuni casi (IE < 9) potrebbe essere necessario anche un return false;
+> e.preventDefault() serve per bloccare il comportamento di default del browser al submit del form. 
+> In alcuni casi (es: IE < 9) potrebbe essere necessario anche un return false;
 
-Implementiamo le due funzioni richieste dalla funzione saveUser();
+Prima di implementare le le due nuove funzioni richieste dalla funzione saveUser() all'interno del file contact.js, aggiungiamo un nuovo metono all'interno del main.js.
 
-#### userModel()
+Questo metodo ci aiuterà a fare controlli su variabili ed oggetti durante i prossimi esercizi.
 ```
+/* Utility functions */
+//controlla se l'oggetto passato non e' vuoto
+function isNotNull( value ){
+    return ( typeof value !== 'undefined' && value !== null );
+}
+
+```
+
+
+#### L'oggetto userModel()
+
+Aggiungiamo la seconda funzione al file contact.js
+```
+/* Oggetto UserModel() */
 function UserModel(  ) {
+    //controlla se la variabile data è valorizzata altrimenti la inizializza come oggetto vuoto
     if ( !isNotNull( data )){
       var data = {};
     }
-
-    //set data model
-    this.setData = function ( newData ){
-        
+    //metodo setData()
+    this.setData = function ( newData ){   
         if (newData && newData.length > 0){
+            //se newData e' di tipo array (serializzato dal form)
+            //valorizziamo data con tutti gli elementi del form che sono stati inviati
             for (var i = 0; i < newData.length; i++){
                 data[newData[i].name] = newData[i].value;
             }
         }else if ( isNotNull( newData ) ){
+            //se newData non e' un array valorizziamo data con newData
             data = newData;
         }else {
+            //altrimenti mostriamo un errore in console
             console.log('Errore....');
             return false;
         }
         return true;
-
     };
 
-    //get data model
+    //Restituisce l'oggetto data
     this.getData = function (){
         return data;
     };
@@ -157,18 +169,26 @@ function UserModel(  ) {
 }
 ```
 
-#### saveLocalstorageData( )
+#### Funzione saveLocalstorageData( )
+
+Aggiungiamo la terza funzione al file contact.js
+
 ```
+//salva i dati nel LocalStorage
 function saveLocalstorageData( ){
     console.log('Salvataggio dei dati utente', userModel);
-    //
-    localStorage.setItem('userData', JSON.stringify( userModel.getData()) )
+    //utilizza l'oggetto localStorage per salvare i dati all'interno del browser
+    localStorage.setItem('userData', JSON.stringify(userModel.getData()))
     return true;
-
 }
 ```
 
-Aggiungiamo anche la funzione
+
+Aggiungiamo tramite jQuery l'evento al submit del form nel nostro file contact.js.
+```
+$('#form').submit(saveUser);
+```
+
 
 
 ***
