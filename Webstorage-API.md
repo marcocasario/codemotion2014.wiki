@@ -184,11 +184,18 @@ function saveLocalstorageData( ){
 ```
 
 
+A questo punto non ci resta che inizializzare il nostro oggetto UserModel
+```
+var userModel = new UserModel;
+```
+
 Aggiungiamo tramite jQuery l'evento al submit del form nel nostro file contact.js.
 ```
 $('#form').submit(saveUser);
 ```
 
+> in chrome apriamo i Developer Tools, facciamo click sulla scheda Resources. il risultato dovrebbe essere molto simile a questo:
+![risultatowebstorage](https://cloud.githubusercontent.com/assets/281553/2625042/6c378918-bd77-11e3-94dd-2394e4ef7497.png)
 
 
 ***
