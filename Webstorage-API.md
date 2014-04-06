@@ -49,8 +49,55 @@ Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html 
 #### Step 2. Utilizziamo le HTML5 Webstorage API
 
 La nostra pagina dei contatti deve contenere nella parte centrale solo il form per l'inserimento dei dati anagrafici.
+Aggiungiamo se non è presente in pagina il form:
+```
+<form id="form" class="form_box">
+                    <fieldset class="fieldset">
+                        <ol>
+                            <li class="left">
+                                <label class="label" for="firstname">Name *</label><br>
+                                <input class="input" id="firstname" name="firstname" type="text" placeholder="First and last name" required autofocus>
+                            </li>
+                            <li class="right">
+                                <label class="label" for="email">Email *</label><br>
+                                <input class="input" id="email" name="email" type="email" placeholder="example@domain.com" required>
+                            </li>
+                        </ol>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                        <ol>
+                            <li class="left">
+                                <label class="label" for="born">Date of birth *</label><br>
+                                <input class="input" id="born" name="born" type="date" min="1959-01-01" max="2010-01-01" required>
+                            </li>
+                            <li class="right">
+                                <label class="label" for="topic">Topic *</label><br>
+                                <input class="input" id="topic" name="topic" type="text" list="topic_list" required>
+                                <datalist id="topic_list">
+                                    <option>help</option>
+                                    <option>job</option>
+                                    <option>info</option>
+                                    <option>thanks</option>
+                                </datalist>
+                            </li>
+                        </ol>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                        <ol>
+                            <li class="left">
+                                <label class="label" for="note">Note *</label><br>
+                                <textarea class="textarea" id="note" name="note" rows="5" required></textarea>
+                            </li>
+                        </ol>
+                    </fieldset>
 
-Rimuoviamo tutto il resto degli oggetti.
+                    <fieldset class="fieldset">
+                        <button class="submit" type=submit>Send</button>
+                    </fieldset>
+                </form>
+```
+
+Rimuoviamo tutto il resto degli oggetti superflui presenti nella "main_section".
 
 
 Aggiungiamo nel nostro file contact.js l'evento al submit del form.
