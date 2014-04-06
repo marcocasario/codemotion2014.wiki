@@ -120,10 +120,11 @@ saveLocalStorageData();
 > e.preventDefault() serve per bloccare il comportamento di default del browser al submit del form. 
 > In alcuni casi (es: IE < 9) potrebbe essere necessario anche un return false;
 
-Prima di implementare le le due nuove funzioni richieste dalla funzione saveUser() all'interno del file contact.js, aggiungiamo un nuovo metono all'interno del main.js.
+Prima di implementare le le due nuove funzioni richieste dalla funzione saveUser() all'interno del file js/contact.js, aggiungiamo un nuovo metono all'interno del js/main.js.
 
 Questo metodo ci aiuterà a fare controlli su variabili ed oggetti durante i prossimi esercizi.
 ```
+/* js/main.js */
 /* Utility functions */
 //controlla se l'oggetto passato non e' vuoto
 function isNotNull( value ){
@@ -387,8 +388,40 @@ Ed ecco il risultato che dovremmo ottenere:
 ### Networking API
 #### Step 1. 
 
+Aggiungiamo il nuovo bottone all'interno del nostro form:
+```
+<fieldset class="fieldset">
+    <button class="submit" type=submit>Send</button>
+    <button class="save" type=submit>Save</button>
+</fieldset>
+```
+
+Aggiungiamo un nuovo css per gestire i due bottoni diversi
+```
+.main_section .form_box .save { width: 120px; height: 37px; font-size: 13px; line-height: 37px; background: #f39c12; border: 1px solid #d35400; border-radius: 4px; padding: 0 15px; color: #fff; text-transform: uppercase; margin: 10px 0 40px; float: right; cursor: pointer; outline: none; }
+.main_section .form_box .save:hover { background: #d35400; }
+```
+
+Aggiungiamo due nuove funzioni al js/main.js per nascondere e mostrare dinamicamente gli oggetti
+```
+//show element
+function show( dom ){
+  if( isNotNull(dom) && typeof dom === 'object'){
+    dom.removeClass('hide');
+  }
+}
+
+//hide element
+function hide( dom ){
+  if( isNotNull(dom) && typeof dom === 'object'){
+    dom.addClass('hide');
+  }  
+}
+```
+
 Aggiungiamo una nuova funzione che sarà richiamata al cambio di stato delle interfacce di rete.
 ```
+/* js/contact.js */
 /* NET API */
 function changeNetworkStatus(){
   if (navigator.onLine) {
@@ -411,3 +444,12 @@ Richiamiamo la funzione anche all'apertura della pagina web.
 ```
 changeNetworkStatus();
 ```
+
+
+A questo punto se proviamo a staccare e riattaccare la nostra connessione il risultato ottenuto dovrebbe essere il seguente:
+
+#### ONLINE:
+![online](https://cloud.githubusercontent.com/assets/281553/2625542/506f2166-bd9d-11e3-95dd-e79cc346a1b7.png)
+
+#### OFFLINE
+![offline](https://cloud.githubusercontent.com/assets/281553/2625546/79d79a10-bd9d-11e3-8181-fb503e399ea2.png)
