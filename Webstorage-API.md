@@ -40,6 +40,8 @@ Aggiungiamo il form utilizzando i nuovi input type di HTML5:
 * input type text class="input" id="topic" name="topic" il campo deve essere obbligatorio, in questo caso implementare anche un oggetto di tipo datalist
 * textarea class="textarea" id="note" name="note" il campo deve essere obbligatorio
 
+> per maggiori informazioni sui nuovi input type di HTML5 puoi consultare questo link http://www.w3.org/html/wg/drafts/html/master/forms.html
+
 ```
 <form id="form" class="form_box">
     <fieldset class="fieldset">
