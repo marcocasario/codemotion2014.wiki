@@ -2,12 +2,13 @@
 
 Come fatto per la sezione smartphone, analizziamo e progettiamo il comportamento della nostra pagina con una risoluzione più grande, decidiamo in che modo il contenuto deve disporsi all'interno della pagina.
 
+### Small Tablet
 #### Step.1 Apriamo la pagina
 Portiamola alla risoluzione tablet (almeno 600px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool. 
 
 
 Definiamo quindi i seguenti punti:
-* cosa deve succedere al sito quando visualizzo la pagina con risoluzioni basse.
+* cosa deve succedere al sito quando visualizzo la pagina con una risoluzione simile.
 * qual'è il suo comportamento.
 * come si deve disporre il contenuto.
 
@@ -15,7 +16,7 @@ Definiamo quindi i seguenti punti:
 Sempre con un approccio Mobile First, la nostra seconda media query che vogliamo intercettare è quella che scatta ad una risoluzione tra 480px e 767px.
 
 ```
-/* Tablet */
+/* Small Tablet */
 @media only screen and (min-width: 480px) and (max-width: 767px) {
 
 }
@@ -50,3 +51,65 @@ Le immagini del corpo centrale della pagina avranno una dimensione di circa 417p
 A questo punto non ci resta che regolare tutti i margini dei nostri oggetti all'interno della pagina per avere un risultato come questo:
 
 ![step3](https://cloud.githubusercontent.com/assets/281553/2631087/5ee60586-be54-11e3-8be7-f9a97f582c4f.png)
+
+
+### Tablet
+#### Step.1 Apriamo la pagina
+Portiamola alla risoluzione tablet (almeno 800px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool. 
+
+
+Definiamo quindi i seguenti punti:
+* cosa deve succedere al sito quando visualizzo la pagina con una risoluzione simile.
+* qual'è il suo comportamento.
+* come si deve disporre il contenuto.
+
+#### Step.2 Applichiamo le media query per tablet
+Sempre con un approccio Mobile First, la nostra seconda media query che vogliamo intercettare è quella che scatta ad una risoluzione tra 768px e 1023px.
+
+```
+/* Tablet */
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+
+}
+```
+
+#### Step.3 Applichiamo le modifiche progettate
+
+Come abbiamo già fatto per la parte smartphone, al suo interno implementeremo le istruzioni per definire il comportamento dei componenti principali:
+
+* container
+* header
+* main_section
+* aside
+* footer
+
+Il layout a questa risoluzione si dovrà sviluppare **in parte verticalmente**.
+Abbiamo abbastanza spazio per visualizzare il menù in alto, ed abbiamo lo spazio necessario per mostrare anche il banner.
+ 
+Tutte le immagini all'interno della pagina vengono visualizzate.
+
+Il "#container" in questo caso avrà una larghezza massima di: 768px.
+Il resto degli oggetti all'interno della nostra pagina (#header, .main_section, #aside, #footer) avranno una dimensione di: 688px;
+
+
+Le immagini del corpo centrale della pagina avranno una dimensione di circa 250px con allineamento a sinistra.
+
+```
+.main_section .article .figure { 
+   width: 250px; 
+   float: left; 
+}
+```
+
+La barra di destra (aside) si sposta subito dopo le notizie principali, occupando l'intera area in orizzontale:
+```
+#aside { 
+    width: 688px; 
+    float: none; 
+    padding: 0 40px; 
+    border-left: none; 
+    border-top: 1px solid #ccc; 
+}
+```
+
+A questo punto non ci resta che regolare tutti i margini dei nostri oggetti all'interno della pagina per avere un risultato come questo:
