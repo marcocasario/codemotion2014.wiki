@@ -1,4 +1,4 @@
-### Analisi della pagina per le risoluzioni Tablet
+### Analisi della pagina per le risoluzioni Tablet e Small Tablet
 
 Come fatto per la sezione smartphone, analizziamo e progettiamo il comportamento della nostra pagina con una risoluzione più grande, decidiamo in che modo il contenuto deve disporsi all'interno della pagina.
 
