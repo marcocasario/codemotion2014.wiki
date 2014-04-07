@@ -92,13 +92,25 @@ Il "#container" in questo caso avrà una larghezza massima di: 768px.
 Il resto degli oggetti all'interno della nostra pagina (#header, .main_section, #aside, #footer) avranno una dimensione di: 688px;
 
 
-Le immagini del corpo centrale della pagina avranno una dimensione di circa 250px con allineamento a sinistra.
+Il corpo centrale, dopo il banner, occuperà tutto lo spazio disponibile in orizzontale e le immagini avranno una dimensione di circa 250px con allineamento a sinistra.
 
 ```
-.main_section .article .figure { 
-   width: 250px; 
-   float: left; 
+.main_section { 
+  width: 768px; 
+  float: none; 
+  padding: 40px 0; 
 }
+.main_section .article { 
+  border-bottom: 1px solid #ccc; 
+  margin-bottom: 40px; 
+  padding: 0 40px 40px; 
+}
+.main_section .article .figure { 
+  width: 250px; 
+  float:left;
+}
+.main_section .form_box .input { width: 290px; }
+.main_section .form_box .textarea { width: 686px; }
 ```
 
 La barra di destra (aside) si sposta subito dopo le notizie principali, occupando l'intera area in orizzontale:
