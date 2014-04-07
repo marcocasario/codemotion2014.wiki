@@ -92,3 +92,125 @@ I moduli appena inseriti sono dei semplici input type:text con relativo submit p
 
 Effettuati questi passaggi il risultato ottenuto sarà molto simile a questo:
 
+
+#### Step 4. Modifichiamo il css
+
+aggiungiamo una nuova regola per il contenitore ed il box che ospiterà i messaggi che arrivano dal server.
+```
+.support_section { width: 880px; height: 200px; padding: 0 40px; background: #fff; }
+.message_area{ height: 150px }
+```
+
+Aggiungiamo gli stili che devono essere associati ai form nickname e new message:
+```
+.support_section .form_box { padding: 0 10px; }
+.support_section .form_box .input { width: 268px; }
+.support_section .form_box .submit { width: 298px; float: none; }
+```
+
+**[screenshot]**
+
+#### Step 4. Implementiamo il nostro codice javascript
+
+Apriamo il file js/helpdesk.js
+
+Cominciamo con il definire l'oggetto che si occuperà di gestire la nostra micro applicazione help-desk:
+```
+//inizializziamo app
+var app = {
+    connection: {}, 
+    nickname: '',
+    status: 'closed'
+};
+```
+
+In questa occasione, utilizziamo Modernizr per controllare se è disponibile la connessione websocket.
+Creiamo quindi una nuova parte di codice che sarà istanziata non appena il documento è pronto utilizzando jQuery:
+```
+$(document).ready( function (){
+
+    if (!Modernizr.websockets) {
+      alert("No WebSocket here");
+    }
+
+});
+```
+
+Aggiungiamo quindi dopo il controllo il codice per intercettare l'evento al submit del form relativo al nickname:
+```
+//form event submit
+$('#form_nickname').submit(function (event) {
+  //evitiamo il submit del form
+  event.preventDefault();
+
+  if ( setNickname() ){
+    hide( $('.nickname_area') );
+    show( $('.send_message_area') );
+    setWSConnection();
+  }
+
+  //evitiamo il submit del form
+  return false;
+});
+```
+
+Fatto questo, possiamo aggiungere anche l'evento al submit del form per l'invio del messaggio:
+```
+$('#form_message').submit(function (event) {
+   //evitiamo il submit del form
+   event.preventDefault();
+   sendWsMessage();
+   //evitiamo il submit del form
+   return false;
+});
+```
+
+Se ci concentriamo sul codice scritto per l'invio del form relativo al nickname, possiamo notare come prima della funzione setWSConnection() venga richiamata la setNickname(), vediamo di seguito cosa fa:
+
+```
+//valorizza l'oggetto app.nickname
+function setNickname(){
+  var newNickname = $('#nickname').val();
+  if ( isNotNull( newNickname ) && newNickname.length > 3){
+    app.nickname = newNickname;
+    return true;
+  }
+  return false;
+}
+```
+
+Valorizza il nostro oggetto app.nickname, con il nickname scelto dall'utente.
+
+A questo punto possiamo occuparci della setWSConnection():
+
+```
+// funzione che si occupa dell'invio dei messaggi al server websocket.
+function setWSConnection(){
+  if (isNotNull( app.nickname )){
+    
+    clearDomMessages();
+
+    app.connection = new WebSocket("ws://"+window.location.hostname+":8890")
+    app.connection.onopen = function () {
+        console.log("Connection opened");
+        app.connection.send(app.nickname);
+        app.connection.status = 'open';
+    }
+    app.connection.onclose = function () {
+        var newMessage = {"status":"out", "msg": "connection closed", "time": new Date()};
+        setDomMessage(newMessage);
+        app.connection.status = 'close';
+    }
+    app.connection.onerror = function () {
+        
+        var newMessage = {"status":"out", "msg": "Connection error", "time": new Date()};
+        setDomMessage(newMessage);
+        app.connection.status = 'close';
+
+    }
+    app.connection.onmessage = function (event) {
+        setDomMessage(event.data);
+    }
+  }   
+}
+```
