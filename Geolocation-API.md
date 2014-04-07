@@ -16,6 +16,8 @@ Git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ram
 # !bash
 # git checkout *
 ```
+![schermata 2014-04-07 alle 16 22 12](https://cloud.githubusercontent.com/assets/281553/2632001/1cc2cb56-be60-11e3-823b-e605e548cc6a.png)
+
 
 > Se vuoi mantenere le modifiche fatte, clona il progetto in una nuova cartella!
 > se invece hai creato nuovi file, devi prima cancellarli.
@@ -27,6 +29,7 @@ Con il seguente comando, creeremo un nuovo server http, realizzato direttamente 
 ```
 # node server.js
 ```
+![schermata 2014-04-07 alle 16 23 14](https://cloud.githubusercontent.com/assets/281553/2632009/398f74b4-be60-11e3-99ef-e946829aa7e8.png)
 
 
 #### Step 3. Lavoriamo con le HTML5 Geolocation API
