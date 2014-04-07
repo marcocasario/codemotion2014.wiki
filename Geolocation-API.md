@@ -11,17 +11,16 @@ Per avere una situazione stabile e funzionante puoi aggiornare il tuo sorgente d
 ```
 ![checkout-geolocation-dev](https://cloud.githubusercontent.com/assets/281553/2632001/1cc2cb56-be60-11e3-823b-e605e548cc6a.png)
 
-Git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ramo dobbiamo prima annullare tutte le modifiche fatte sui file che abbiamo modificato. con il comando:
+Se tutto è andato bene, otterremo il messaggio: Switched to branch 'responsive-dev'
 
+Altrimenti, visto che git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ramo dobbiamo prima annullare tutte le modifiche fatte sui file che abbiamo modificato. con il comando:
 ```
 # !bash
 # git checkout *
 ```
 
-
-> Se vuoi mantenere le modifiche fatte, clona il progetto in una nuova cartella!
+> Se vuoi mantenere le modifiche fatte, fai commit oppure clona il progetto in una nuova cartella!
 > se invece hai creato nuovi file, devi prima cancellarli.
-
 
 Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/responsive-dev
 
