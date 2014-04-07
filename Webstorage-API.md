@@ -214,7 +214,7 @@ function setFormData (){
     //recuperiamo le informazioni dal datamodel
     var data = userModel.getData();
     //se l'oggetto è valorizzato aggiungiamo i valori agli input del nostro form
-    if (!isNotNull( data )) {
+    if (isNotNull( data )) {
         $('#firstname').val( data.firstname );
         $('#email').val( data.email );
         $('#born').val( data.born );
