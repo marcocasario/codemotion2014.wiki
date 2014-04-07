@@ -50,35 +50,32 @@ Segue una lista di tool utili per lo sviluppo con le mediaquery:
 L'approccio mobile first (o mobile up) è quello che parte dalla progettazione della pagina alle basse risoluzioni per vedere come si comporta il contenuto.
 
 
+#### Step 1. Aprire la pagina
+Aprire nel browser la pagina index.html
 
-#### Step 1. Posizionarsi sul ramo responsive-dev
-```
-# git checkout responsive-dev
-```
+Aprire il codice sorgente e studiare velocemente la struttura semantica della pagina.
 
-#### Step 2. Aprire la pagina
-Aprire nel browser all'indirizzo: http://localhost:8888 
-> la porta se specificata all'avvio del server.js potrebbe essere diversa
-
-Aprire il codice sorgente e studiare velocemente la struttura semantica della pagina. 
 Analizzare come la pagina si comporta all'interno del browser.
 
-#### Step 3. Lanciare il mediaQuery bookmarklet
+#### Step 3. mediaQuery bookmarklet in azione
 
 Lanciare il bookmarklet. Comparirà un box in alto a sinistra con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
 
-#### Step 4. Studiare il comportamento alle basse risoluzioni
+#### Step 4. Analisi del comportamento alle basse risoluzioni
 
-Portarsi alla risoluzione più bassa (almeno 400px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool.
+La pagina che stiamo visualizzando non ha nessuna specifica impostata relativa alla media query.
 
-Definire quindi i seguenti punti
-* cosa succede al sito quando visualizzo la pagina con risoluzioni basse.
+Portiamo alla risoluzione più bassa (almeno 400px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool.
+
+Definiamo quindi i seguenti punti
+* cosa deve succedere al sito quando visualizzo la pagina con risoluzioni basse.
 * qual'è il suo comportamento.
 * come si deve disporre il contenuto.
 
 #### Step 5. Implementiamo il comportamento desiderato del contenuto alle basse risoluzioni
 
-Si comincia con la progettazione della prima media query, quella che definirà come il cotnenuto dovrà disporsi nella viewport del browser.
+Una volta definito in che modo pa pagina dovrà visualizzarsi all'interno del browser, si comincia con la progettazione della prima media query, quella che definirà come il contnenuto dovrà disporsi nella viewport del browser.
+
 
 ### Applichiamo le media query per smartphone
 
@@ -103,7 +100,7 @@ Al suo interno cominciamo ad implementare le istruzioni per definire il comporta
 
 #### Step 2. Specifichiamo al suo interno le seguenti proprietà
 
-Una volta aggiunta la media query che scatterà non appena la risoluzione andrà sotto i 479px, posso comunicare cosa dovrà accadere.
+Una volta aggiunta la media query che scatterà non appena la risoluzione andrà sotto i 479px, possiamo comunicare al browser cosa dovrà accadere.
 
 Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli elementi renderizzati uno sotto l'altro. Cominciamo nascondendo gli elementi come menù e banner che non devono essere visualizzati da uno device come lo smartphone applicando il "display:none;"
 
@@ -112,25 +109,39 @@ Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli ele
 .banner_section { display: none; }
 ```
 
-> Salva ed aggiorna la pagina per analizzare i cambiamenti
-> http://localhost:8888
+> Salva ed aggiorna la pagina per visualizzare i cambiamenti
+
 
 #### Step 3. Definiamo per gli elementi la nuova dimensione e gli allineamenti da rispettare:
 
+Cominciamo definendo gli allineamenti generici della pagina:
 ```
 .left { float: none; }
 .right { float: none; }
+```
+
+> Salva ed aggiorna la pagina per visualizzare i cambiamenti
+
+
+Diamo le nuove dimensioni al container principale all'header ed al footer:
+```
 #container { width: 320px;  }
 #header { width: 300px; height: 80px; }
-.main_section { width: 320px; float: none; }
-#aside { width: 300px; float: none;  }
 #footer { width: 300px; padding: 30px 10px;  }
 ```
 
-> Salva ed aggiorna la pagina
-> http://localhost:8888
+Decidiamo anche il comportamento che la parte centrale del sito web deve avere
+```
+.main_section { width: 320px; float: none; }
+#aside { width: 300px; float: none;  }
+```
 
-A questo punto basta sistemare i margini degli elementi che non si comportano correttamente per avere una pagina omogenea, visualizzata correttamente all'interno del nostro browser.
+> Salva ed aggiorna la pagina per visualizzare i cambiamenti
+
+Noteremo come tutti i margini definiti per la versione desktop siano decisamente diversi rispetto ad una versione per browser di dimensioni ridotte.
+
+Durante il prossimo Step, vedremo in che modo possiamo correggerli e con quali proprietà.
+
 
 #### Step 4. Di seguito il blocco completo con tutte le informazioni necessarie per il corretto funzionamento:
 ```
@@ -175,4 +186,3 @@ A questo punto basta sistemare i margini degli elementi che non si comportano co
 ```
 
 #### Step 5. Procedere utilizzando lo stesso approccio per la parte le media queries su tablet.
-
