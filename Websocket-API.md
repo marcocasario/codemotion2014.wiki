@@ -4,7 +4,7 @@ In questa esercitazione vedremo come utilizzare le connessioni Websocket di HTML
 
 #### Step 1. Predisposizione
 ```
-# git checkout webstorage-dev
+# git checkout websocket-dev
 ```
 
 > facciamo partire il server!
@@ -28,7 +28,8 @@ Direttamente da command line, installiamolo utilizzando il gestore di pacchetti 
 
 Per verificare che tutto sia andato a buon fine, all'interno del nostro progetto è stata creata una nuova cartella node_modules. Al suo interno è stata creata un'altra cartella nodejs-websocket.
 
-**[screenshot]**
+![node_modules](https://cloud.githubusercontent.com/assets/281553/2637819/7d34cf56-bea2-11e3-82bf-424d48ea5eba.png)
+
 
 #### Step 3. Il codice HTML
 
@@ -92,6 +93,8 @@ I moduli appena inseriti sono dei semplici input type:text con relativo submit p
 
 Effettuati questi passaggi il risultato ottenuto sarà molto simile a questo:
 
+![websocket_1](https://cloud.githubusercontent.com/assets/281553/2637806/477fead0-bea2-11e3-9f87-fb0f6b992798.png)
+
 
 #### Step 4. Modifichiamo il css
 
@@ -108,7 +111,8 @@ Aggiungiamo gli stili che devono essere associati ai form nickname e new message
 .support_section .form_box .submit { width: 298px; float: none; }
 ```
 
-**[screenshot]**
+![websocket_2](https://cloud.githubusercontent.com/assets/281553/2637811/51a31ee2-bea2-11e3-91ed-4d373ca6ae16.png)
+
 
 infine aggiungiamo tre semplici classi per cambiare il colore dei messaggi che appariranno in base al tipo di informazione visualizzata.
 
@@ -287,3 +291,11 @@ function sendWsMessage(){
 
 }
 ```
+#### Login degli utenti
+![websocket_login](https://cloud.githubusercontent.com/assets/281553/2637788/0a3a9472-bea2-11e3-9bb1-bda824c916d4.png)
+
+#### Nuovo messaggio
+![new_message](https://cloud.githubusercontent.com/assets/281553/2637799/2f8266d8-bea2-11e3-9c70-254bb81d3007.png)
+
+#### Logout degli utenti
+![websocket_logout](https://cloud.githubusercontent.com/assets/281553/2637784/f2c470f6-bea1-11e3-8566-abb152403da7.png)
