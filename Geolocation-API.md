@@ -116,7 +116,8 @@ loadDemo();
 > Salva ed aggiorna la pagina http://localhost:8888 il risultato dovrebbe essere il seguente:
 ![browser_question](https://cloud.githubusercontent.com/assets/281553/2632421/46f34474-be64-11e3-89a2-04c0ba6250fa.png)
 
-Se decidiamo di condividere le informazioni con la pagina il risultato sarà il seguente:
+> Cliccando su consenti, daremo tutte le informazioni sulla nostra posizione alla pagina. 
+Il risultato sarà il seguente:
 ![infodiv](https://cloud.githubusercontent.com/assets/281553/2632351/71efa60a-be63-11e3-8dbf-fa846ceb8616.png)
 
 
@@ -133,6 +134,7 @@ Includiamo la libreria nel file company.html
 ```
 
 Per funzionare, le api di google hanno bisogno di una APIKey, in questo caso è stata generata una generica che trovi già all'interno del codice.
+
 
 #### Step 2. Predisposizione dell'area per far ospitare la mappa
 
@@ -155,24 +157,39 @@ Aggiungiamo una nuova funzione "loadMap" all'interno del nostro file company.js,
 ```
 /* @company.js */
 function loadMap(lon,lat){
+  //definiamo le variabili utilizzate dalla funzione
   var myLatlng = new google.maps.LatLng(lat,lon),
   bound = new google.maps.LatLngBounds(),
   mapOptions = {},
   map = {};
 
-
+  //creiamo il nuovo oggeto, che google utilizza per centrare la mappa.
   bound.extend( myLatlng ),
 
+  //definiamo le opzioni per la creazione della mappa
   mapOptions = {
       center: bound.getCenter(),
       zoom: 12,
   };
 
+  //Istanziamo il nuovo oggetto google.maps.Map();
   map = new google.maps.Map(document.getElementById("map-canvas"),
     mapOptions);
 
 }
 ```
+
+Richiamiamo la nostra funzione con le relative proprietà.
+```
+$('.longitude').html( position.coords.longitude );
+//richiamiamo la funzione che richiede ed include la mappa passando la posizione attuale.
+loadMap(position.coords.longitude, position.coords.latitude);
+```
+> Aggiorniamo la nostra pagina web e visualizziamo il risultato ottenuto.
+![schermata 2014-04-07 alle 17 04 32](https://cloud.githubusercontent.com/assets/281553/2632618/fd273b64-be65-11e3-8cca-29dfe3814e58.png)
+
+
+
 
 A questo punto non ci resta che aggiungere il marker che indica all'interno della mappa dove ci troviamo!
 Aggiungendo queste poche righe dopo la ri-definizione dell'oggetto map comparirà il marker nativo di google.
