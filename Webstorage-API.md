@@ -231,7 +231,13 @@ var userModel = new UserModel;
 //recuperiamo i dati dall'oggetto localStorage
 getUserInformation();
 //aggiungiamo l'evento al submit
-$('#form').submit(saveUser);```
+$('#form').submit(saveUser);
+```
+
+Una volta salvati i dati all'interno dell'oggetto sessionStorage, al caricamento della pagina se questi dati sono presenti, il codice che abbiamo appena implementato li recupera e li inserisce per noi all'interno del form.
+
+![form_reload](https://cloud.githubusercontent.com/assets/281553/2633909/73dbf372-be74-11e3-8b22-21d343a2aabc.png)
+
 
 ***
 ### Communication API
