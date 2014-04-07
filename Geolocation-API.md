@@ -23,6 +23,8 @@ Git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ram
 > se invece hai creato nuovi file, devi prima cancellarli.
 
 
+Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/responsive-dev
+
 #### Step 2. Facciamo partire il server!
 
 Con il seguente comando, creeremo un nuovo server http, realizzato direttamente con node.js.
