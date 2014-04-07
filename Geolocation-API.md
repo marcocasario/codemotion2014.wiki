@@ -220,7 +220,7 @@ Il risultato dovrebbe essere molto simile a questo:
 Aggiungiamo delle nuove variabili all'interno della funzione loadMap.
 Impostiamo nei primi due latitudine e longitudine del punto di arrivo.
 La terza è il nostro oggetto google con il punto sulla mappa.
-directionsDisplay e directionsService richiamano i servizi google per inizializzare gli oggetti necessari per richiedere la direzione e per effettuare il render sulla mappa.
+directionsDisplay e directionsService richiamano i servizi google, istanziano gli oggetti necessari per richiedere la direzione e per effettuare il render sulla mappa.
 ```
 var locationLatitude = 41.901556, locationLongitude = 12.502005, //Stazione di Roma Termini
   locationLatlng = new google.maps.LatLng(locationLatitude,locationLongitude),
@@ -250,11 +250,11 @@ function calcolaPercorso() {
 Come ultimo passaggio, dopo la definizione del nostro primo marker, possiamo richiamare la funzione appena definita ed effettuare il render sulla mappa
 
 ```
-//add direction information
-  calcolaPercorso();
+//richiede le informazioni sul percorso
+calcolaPercorso();
   
-  //set map to directionsDisplay object
-  directionsDisplay.setMap(map);
+//imposta la mappa con l'oggetto directionsDisplay
+directionsDisplay.setMap(map);
 ```
 
 > Salva ed aggiorna la pagina http://localhost:8888
