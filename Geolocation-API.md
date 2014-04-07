@@ -2,7 +2,8 @@
 
 #### Step 1. Predisposizione
 
-In questo lab utilizzeremo le Geolocation API, alcuni browser possono bloccare l'accesso a queste informazioni se effettuiamo l'accesso diretto da file system, quindi avremo bisogno di un server http.
+In questa esercitazione utilizzeremo le Geolocation API e vedremo come utilizzare queste informazioni implementando anche una mappa con i servizi di google.
+Alcuni browser possono bloccare l'accesso a queste informazioni se effettuiamo l'accesso diretto da file system, quindi avremo bisogno di un server http.
 
 Per avere una situazione stabile e funzionante puoi aggiornare il tuo sorgente direttamente da questo comando:
 ```
