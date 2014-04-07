@@ -137,6 +137,7 @@ Includiamo la libreria nel file company.html
 
 Per funzionare, le api di google hanno bisogno di una APIKey, in questo caso è stata generata una generica che trovi già all'interno del codice.
 
+Per maggiori informazioni sull'utilizzo delle google maps puoi visitare la pagina: https://developers.google.com/maps/documentation/javascript/tutorial
 
 #### Step 2. Predisposizione dell'area per far ospitare la mappa
 
@@ -187,19 +188,18 @@ $('.longitude').html( position.coords.longitude );
 //richiamiamo la funzione che richiede ed include la mappa passando la posizione attuale.
 loadMap(position.coords.longitude, position.coords.latitude);
 ```
+
 > Aggiorniamo la nostra pagina web e visualizziamo il risultato ottenuto.
 ![schermata 2014-04-07 alle 17 04 32](https://cloud.githubusercontent.com/assets/281553/2632618/fd273b64-be65-11e3-8cca-29dfe3814e58.png)
 
 
+Aggiungere il marker che indica all'interno della mappa dove ci troviamo!
+Aggiungendo queste poche righe dopo aver istanziato l'oggetto map (new google.maps.Map).
 
-
-A questo punto non ci resta che aggiungere il marker che indica all'interno della mappa dove ci troviamo!
-Aggiungendo queste poche righe dopo la ri-definizione dell'oggetto map comparirà il marker nativo di google.
+Tutte le informazioni su come aggiungere un marker all'interno di una mappa le puoi trovare qui: https://developers.google.com/maps/documentation/javascript/markers
 
 ```
 /* @compan.js => loadMap() */
-map = new google.maps.Map(document.getElementById("map-canvas"),
-    mapOptions);
 
 new google.maps.Marker({
       position: myLatlng,
