@@ -102,87 +102,130 @@ Al suo interno cominciamo ad implementare le istruzioni per definire il comporta
 
 Una volta aggiunta la media query che scatterà non appena la risoluzione andrà sotto i 479px, possiamo comunicare al browser cosa dovrà accadere.
 
-Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli elementi renderizzati uno sotto l'altro. Cominciamo nascondendo gli elementi come menù e banner che non devono essere visualizzati da uno device come lo smartphone applicando il "display:none;"
+Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli elementi renderizzati uno sotto l'altro. Cominciamo nascondendo gli elementi come menù e banner che non devono essere visualizzati da un device come lo smartphone applicando il "display:none;" 
 
 ```
 #header #nav ul { display: none; }
 .banner_section { display: none; }
 ```
 
+Modifichiamo quindi anche la dimensione del contenitore della nostra pagina.
+```
+#container { width: 320px; box-shadow: none; }
+```
+
 > Salva ed aggiorna la pagina per visualizzare i cambiamenti
+
+Il risultato ottenuto dovrebbe essere molto simile a questo:
+![parte1](https://cloud.githubusercontent.com/assets/281553/2629925/6959ebdc-be3f-11e3-8037-b8c9128449fb.png)
 
 
 #### Step 3. Definiamo per gli elementi la nuova dimensione e gli allineamenti da rispettare:
 
-Cominciamo definendo gli allineamenti generici della pagina:
-```
-.left { float: none; }
-.right { float: none; }
-```
-
-> Salva ed aggiorna la pagina per visualizzare i cambiamenti
-
-
 Diamo le nuove dimensioni al container principale all'header ed al footer:
 ```
-#container { width: 320px;  }
-#header { width: 300px; height: 80px; }
-#footer { width: 300px; padding: 30px 10px;  }
+  #header { width: 300px; height: 80px; padding: 0 10px; }
+  #header .logo { 
+    background: url('../img/logo_small.png') center center no-repeat; 
+    width: 130px; 
+    height: 42px; 
+    text-indent: -9999px; 
+    float: left; 
+    margin: 0 auto; 
+    float: none; 
+    padding-top: 40px; 
+  }
+  #header #nav .menu { 
+    display: block; 
+    visibility: visible; 
+    width: 34px; 
+    height: 24px; 
+    background: url('../img/menu.png') center center no-repeat; 
+    position: absolute; 
+    top: 30px; 
+    right: 10px; 
+    text-indent: -9999px; 
+  }
 ```
 
-Decidiamo anche il comportamento che la parte centrale del sito web deve avere
+Analizziamo nel dettaglio cosa è cambiato:
+* #header .logo: cambia la dimensione, il formato del logo, i margini e l'allineamento;
+* #header #nav .menu: viene mostrato con i margini e l'allineamento a destra;
+
+> Salva ed aggiorna la pagina per visualizzare i cambiamenti
+Il risultato ottenuto dovrebbe essere il seguente:
+![parte2](https://cloud.githubusercontent.com/assets/281553/2630175/43f1baf0-be44-11e3-8508-b04ceca8f98a.png)
+
+Step 4. Definiamo ora il comportamento che la parte centrale e della parte destra (aside) del sito web.
+
 ```
-.main_section { width: 320px; float: none; }
-#aside { width: 300px; float: none;  }
+.main_section {
+  width: 320px;
+  float: none;
+  padding: 20px 0; 
+}
+.main_section .article {
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 40px;
+  padding: 0 10px 40px;
+}
+.main_section .article .figure { display: none; }
+.main_section .article h1 { width: 300px; float: none; }
+.main_section .article p { width: 300px; float: none; }
 ```
+
+Analizziamo nel dettaglio cosa è cambiato con queste modifiche:
+* .main_section: nuove dimensioni, modifica dei margini, ed è stato rimosso l'allineamento.
+* .main_section .article: aggiunto il bordo inferiore, sistemati i margini dell'oggetto
+* .main_section .article .figure: tutte le immagini non vengono renderizzate
+* .main_section .article h1/p: nuova dimensione ed allineamento
 
 > Salva ed aggiorna la pagina per visualizzare i cambiamenti
 
-Noteremo come tutti i margini definiti per la versione desktop siano decisamente diversi rispetto ad una versione per browser di dimensioni ridotte.
+Il risultato dovrebbe essere molto simile a questo:
+![parte3](https://cloud.githubusercontent.com/assets/281553/2630240/cc761cc6-be45-11e3-96c0-87367c67dd52.png)
 
-Durante il prossimo Step, vedremo in che modo possiamo correggerli e con quali proprietà.
 
+#### Step 4. Aside
 
-#### Step 4. Di seguito il blocco completo con tutte le informazioni necessarie per il corretto funzionamento:
+Fino ad ora abbiamo lavorato sulla parte superiore e centrale della nostra pagina, il prossimo passo è quello di definire il comportamento della barra destra della pagina.
+
+Il contenuto di essa deve scorrere dopo la parte centrale, quindi definiamo allineamenti e margini, anche in questo caso le immagini non devono essere renderizzate:
 ```
-@media only screen and (max-width: 479px) { 
-  body { background: #333; }
-
-  .left { float: none; }
-  .right { float: none; }
-  
-  #header { width: 300px; height: 80px; padding: 0 10px; }
-  #header .logo { background: url('../img/logo_small.png') center center no-repeat; width: 130px; height: 42px; text-indent: -9999px; float: left; margin: 0 auto; float: none; padding-top: 40px; }
-  #header #nav ul { display: none; }
-
-  .banner_section { display: none; }
-
-  #container { width: 320px; }
-  #header { width: 300px; height: 80px; }
-  
-  .main_section { width: 320px; float: none; padding: 20px 0; }
-  .main_section .article { border-bottom: 1px solid #ccc; margin-bottom: 40px; padding: 0 10px 40px; }
-  .main_section .article .figure { display: none; }
-  .main_section .article h1 { width: 300px; float: none; }
-  .main_section .article p { width: 300px; float: none; }
-
-  .main_section .form_box { padding: 0 10px; }
-  .main_section .form_box .input { width: 208px; }
-  .main_section .form_box .textarea { width: 248px; }
-  .main_section .form_box .submit { width: 298px; float: none; }
-
-
-  #aside { width: 300px; float: none; padding: 20px 10px; border-left: none; border-top: 1px solid #ccc; }
-  #aside .callout_text { float: none; width: 300px; margin-top: 30px; }
-  #aside .callout_text li { margin: 30px 20px; }
-  #aside .callout_images { display: none; }
-
-  #footer { width: 300px; padding: 30px 10px; text-align: center; }
-  #footer .copy { float: none; margin-bottom: 20px; }
-  #footer .privacy { float: none; }
-
-  #header #nav .menu { display: block; visibility: visible; width: 34px; height: 24px; background: url('../img/menu.png') center center no-repeat; position: absolute; top: 30px; right: 10px; text-indent: -9999px; } 
+#aside { 
+  width: 300px; 
+  float: none; 
+  padding: 20px 10px; 
+  border-left: none; 
+  border-top: 1px solid #ccc; 
 }
+#aside .callout_text { 
+  float: none; 
+  width: 300px; 
+  margin-top: 30px; 
+}
+#aside .callout_text li { margin: 30px 10px; }
+#aside .callout_images { display: none; }
 ```
 
-#### Step 5. Procedere utilizzando lo stesso approccio per la parte le media queries su tablet.
+> Salva ed aggiorna la pagina per visualizzare i cambiamenti
+![step4](https://cloud.githubusercontent.com/assets/281553/2630289/b96ce5aa-be46-11e3-9f3d-c1c025171d4b.png)
+
+
+#### Step 5.
+Come ultimo step non ci resta che modificare anche il footer, in questo casolo solo per le dimensioni ed i margini:
+
+```
+#footer { 
+  width: 300px; 
+  padding: 30px 10px; 
+  text-align: center; 
+}
+#footer .copy { float: none; margin-bottom: 20px; }
+#footer .privacy { float: none; }
+```
+
+> Salva ed aggiorna la pagina per visualizzare i cambiamenti, in questo modo abbiamo terminato lo sviluppo della versione mobile.
+
+Il risultato del lavoro fatto:
+![step5](https://cloud.githubusercontent.com/assets/281553/2630805/288ead02-be50-11e3-9fcc-14209af42b4a.png)
