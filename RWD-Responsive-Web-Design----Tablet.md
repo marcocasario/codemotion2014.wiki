@@ -104,12 +104,31 @@ Le immagini del corpo centrale della pagina avranno una dimensione di circa 250p
 La barra di destra (aside) si sposta subito dopo le notizie principali, occupando l'intera area in orizzontale:
 ```
 #aside { 
-    width: 688px; 
-    float: none; 
-    padding: 0 40px; 
-    border-left: none; 
-    border-top: 1px solid #ccc; 
+  width: 688px; 
+  float: none; 
+  padding: 0 40px; 
+  border-left: none; 
+  border-top: 1px solid #ccc; 
 }
+#aside .callout_text { 
+  float: left; 
+  width: 410px; 
+  margin-top: 50px; 
+}
+#aside .callout_text li { 
+  margin: 30px 0 80px; 
+}
+#aside .callout_images { 
+  float: right; 
+  width: 200px; 
+  padding: 20px 0 20px 40px; 
+  border-left: 1px solid #ccc; 
+  margin-top: 0; 
+}
+#aside .callout_images li { padding: 10px 0; margin: 0; }
 ```
 
 A questo punto non ci resta che regolare tutti i margini dei nostri oggetti all'interno della pagina per avere un risultato come questo:
+![toptablet](https://cloud.githubusercontent.com/assets/281553/2631456/3c2c0194-be59-11e3-890a-deffb46470f2.png)
+
+![bottomtablet](https://cloud.githubusercontent.com/assets/281553/2631459/421096c4-be59-11e3-8c0e-74e38ebd681f.png)
