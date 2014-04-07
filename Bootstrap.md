@@ -79,3 +79,9 @@ A questo punto possiamo spostarci all'interno del ramo di sviluppo:
 ```
 # git checkout responsive-dev
 ```
+
+Apriamo la pagina index.html sul nostro browser, il risultato ottenuto deve essere questo:
+![index](https://cloud.githubusercontent.com/assets/281553/2629464/73aab08c-be38-11e3-86b3-7f22bba1a80a.png)
+
+
+
