@@ -200,7 +200,7 @@ Per recuperare i dati è molto semplice:
 
 Creiamo una nuova funzione, che sarà richiamata ogni volta al caricamento della pagina:
 ```
-function getUser (){
+function getUserInformation (){
     //richiediamo i dati all'oggetto e popoliamo il model
     var response = localStorage.getItem('userData');
     userModel.setData( JSON.parse(response) );
@@ -226,10 +226,12 @@ function setFormData (){
 
 > Il metodo getUser() deve essere richiamato subito dopo la creazione del model
 ```
+//inizializziamo il modello
 var userModel = new UserModel;
-getUser();
-$('#form').submit(saveUser);
-```
+//recuperiamo i dati dall'oggetto localStorage
+getUserInformation();
+//aggiungiamo l'evento al submit
+$('#form').submit(saveUser);```
 
 ***
 ### Communication API
