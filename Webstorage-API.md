@@ -83,6 +83,11 @@ Aggiungiamo il form utilizzando i nuovi input type di HTML5:
 </form>
 ```
 
+> Aggiorniamo il browser, il risultato dovrebbe essere simile a questo:
+![form_html](https://cloud.githubusercontent.com/assets/281553/2633745/3fe85de6-be72-11e3-8508-099eb5388744.png)
+
+
+
 #### Step 2. Implementiamo quindi la nuova funzione saveUser:
 
 ```
