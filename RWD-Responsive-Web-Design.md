@@ -34,6 +34,9 @@ Cambiando la dimensione della finestra i valori nel box cambieranno di conseguen
 #### Step 3. Ulteriori tool per il responsive
 Segue una lista di tool utili per lo sviluppo con le mediaquery:
 
+
+[RWD Bookmarklet](http://responsive.victorcoulon.fr/)
+
 [Viewport Resizer](http://lab.maltewassermann.com/viewport-resizer/)
 
 [Crome Window Resizer](https://chrome.google.com/webstore/detail/window-resizer/kkelicaakdanhinjdeammmilcgefonfh)
