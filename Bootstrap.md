@@ -2,8 +2,14 @@
 Di seguito sono elencati tutti i software necessari per procedere con i LAB
 
 #### Installare Node JS
-scaricare ed installare l'ultima versione di nodejs dal sito http://nodejs.org/
+scaricare ed installare l'ultima versione di nodejs dal sito http://nodejs.org/ il sito web intuisce il sistema operativo utilizzato. 
+Tutti i possibili download li trovate a questo indirizzo: http://nodejs.org/download/
 
+Gli utilizzatori di linux o virtual machine con linux (es: ubuntu, debian) possono seguire questa utile guida: https://github.com/joyent/node/wiki/Installing-Node.js-via-package-manager
+
+![nodesite](https://cloud.githubusercontent.com/assets/281553/2628614/9b4493ec-be29-11e3-8303-0a80855fa525.png)
+
+Seguire quindi tutti i passaggi per completare l'installazione.
 
 #### Installare Yeoman
 Installato nodejs avremo a disposizione la gestione dei pacchetti direttamente da nodejs con il comando
@@ -41,14 +47,35 @@ Spostiamoci al suo interno e lanciamo il comando:
 
 Il comando appena eseguito crea un progetto vuoto con tutte le risorse necessarie.
 
+Analizziamo il contenuto del progetto con tutte le librerie scaricate.
+
+![contenuto_cartella](https://cloud.githubusercontent.com/assets/281553/2628870/1f416210-be2f-11e3-8307-810c88c3b8a3.png)
+
+Come si può notare aprendo i file css/html scaricati, il contenuto ha tutto il necessario per iniziare un nuovo progetto da zero senza perdere tempo con le classiche impostazioni.
+
 ***
 ### Inizializzare il progetto Codemotion2014
 
-Utilizzeremo alcuni comandi di git per clonare il progetto e spostarci all'interno delle release.
+Per tutti i lab eseguiti durante il corso, è possibile utilizzare alcuni comandi di git per clonare e spostarsi all'interno dei vari step che il progetto prevede.
 
-Cominciamo facendo un clone dell'itero progetto, dalla cartella codemotion lanciamo il comando:
+La struttura del progetto che realizzeremo è disponibile al seguente indirizzo: https://github.com/marcocasario/codemotion2014/tree/responsive-dev
+
+e cliccare quindi su Download ZIP
+![downloadzip](https://cloud.githubusercontent.com/assets/281553/2629020/afab3ab8-be31-11e3-8f25-92426f316a00.png)
+
+
+Chi preferisce utilizzare git può clonare il progetto direttamente da questo indirizzo: https://github.com/marcocasario/codemotion2014/tree/responsive-dev
+
+oppure utilizzando il comando da shell:
 ```
-git clone https://github.com/marcocasario/codemotion2014.git
+# git clone https://github.com/marcocasario/codemotion2014.git
 ```
 
-![clone](https://cloud.githubusercontent.com/assets/281553/2622290/0f816976-bca2-11e3-8a97-ea0ee7a8d701.png)
+![gitclone](https://cloud.githubusercontent.com/assets/281553/2628977/d1c0e37e-be30-11e3-821b-c06f027a4fc0.png)
+
+spostiamoci dentro la cartella 'codemotion2014' creata automaticamente dal comando 'git clone'. 
+
+A questo punto possiamo spostarci all'interno del ramo di sviluppo:
+```
+# git checkout responsive-dev
+```
