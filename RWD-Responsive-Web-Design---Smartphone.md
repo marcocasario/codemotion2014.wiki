@@ -228,4 +228,5 @@ Come ultimo step non ci resta che modificare anche il footer, in questo casolo s
 > Salva ed aggiorna la pagina per visualizzare i cambiamenti, in questo modo abbiamo terminato lo sviluppo della versione mobile.
 
 Il risultato del lavoro fatto:
+
 ![step5](https://cloud.githubusercontent.com/assets/281553/2630805/288ead02-be50-11e3-9fcc-14209af42b4a.png)
