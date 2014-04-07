@@ -113,6 +113,9 @@ Il corpo centrale, dopo il banner, occuperà tutto lo spazio disponibile in oriz
 .main_section .form_box .textarea { width: 686px; }
 ```
 
+>Aggiorniamo la pagina all'interno del browser, il risultato dovrebbe essere molto simile a questo:
+![toptablet](https://cloud.githubusercontent.com/assets/281553/2631456/3c2c0194-be59-11e3-890a-deffb46470f2.png)
+
 La barra di destra (aside) si sposta subito dopo le notizie principali, occupando l'intera area in orizzontale:
 ```
 #aside { 
@@ -140,7 +143,6 @@ La barra di destra (aside) si sposta subito dopo le notizie principali, occupand
 #aside .callout_images li { padding: 10px 0; margin: 0; }
 ```
 
-A questo punto non ci resta che regolare tutti i margini dei nostri oggetti all'interno della pagina per avere un risultato come questo:
-![toptablet](https://cloud.githubusercontent.com/assets/281553/2631456/3c2c0194-be59-11e3-890a-deffb46470f2.png)
 
+>Aggiorniamo la pagina all'interno del browser, il risultato dovrebbe essere molto simile a questo:
 ![bottomtablet](https://cloud.githubusercontent.com/assets/281553/2631459/421096c4-be59-11e3-8c0e-74e38ebd681f.png)
