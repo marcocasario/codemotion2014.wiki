@@ -28,41 +28,29 @@ Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.
 
 ### Webstorage API
 
-#### Step 1. Nuovi file del progetto
-js/contact.js
-contact.html
+#### Step 1. Utilizziamo le HTML5 Webstorage API
 
-Se non esiste aggiungiamo il nuovo collegamento alla pagina contact.html nel menù della nostra index.html e del nostro file company.html.
+La nostra pagina dei contatti deve contenere nella parte centrale il form per l'inserimento dei dati anagrafici.
+Aggiungiamo il form utilizzando i nuovi input type di HTML5:
 
-```
-<!-- @index.html/company.html -->
-<li><a href="contact.html" title="contact">Contact</a></li>
-```
+**Elenco dei campi**:
+* input type text class="input" id="firstname" name="firstname"  il deve essere obbligatorio, possiamo eventualmente anche aggiungere l'autofocus 
+* input type email class="input" id="email" name="email" il campo deve essere obbligatorio
+* input type data class="input" id="born" name="born" il campo deve essere obbligatorio
+* input type text class="input" id="topic" name="topic" il campo deve essere obbligatorio, in questo caso implementare anche un oggetto di tipo datalist
+* textarea class="textarea" id="note" name="note" il campo deve essere obbligatorio
 
-Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/contact.js.
-
-```
-<!-- @contact.html -->
-<script src="js/main.js"></script>
-<script src="js/contact.js"></script>
-```
-
-
-#### Step 2. Utilizziamo le HTML5 Webstorage API
-
-La nostra pagina dei contatti deve contenere nella parte centrale solo il form per l'inserimento dei dati anagrafici.
-Aggiungiamo se non è presente in pagina il form:
 ```
 <form id="form" class="form_box">
     <fieldset class="fieldset">
         <ol>
             <li class="left">
                 <label class="label" for="firstname">Name *</label><br>
-                <input class="input" id="firstname" name="firstname" type="text" placeholder="First and last name" required autofocus>
+                <!-- input => firstname -->
             </li>
             <li class="right">
                 <label class="label" for="email">Email *</label><br>
-                <input class="input" id="email" name="email" type="email" placeholder="example@domain.com" required>
+                <!-- input => email -->
             </li>
         </ol>
     </fieldset>
@@ -70,17 +58,11 @@ Aggiungiamo se non è presente in pagina il form:
         <ol>
             <li class="left">
                 <label class="label" for="born">Date of birth *</label><br>
-                <input class="input" id="born" name="born" type="date" min="1959-01-01" max="2010-01-01" required>
+                <!-- input => born -->
             </li>
             <li class="right">
                 <label class="label" for="topic">Topic *</label><br>
-                <input class="input" id="topic" name="topic" type="text" list="topic_list" required>
-                <datalist id="topic_list">
-                    <option>help</option>
-                    <option>job</option>
-                    <option>info</option>
-                    <option>thanks</option>
-                </datalist>
+                <!-- datalist => topic -->
             </li>
         </ol>
     </fieldset>
@@ -88,7 +70,7 @@ Aggiungiamo se non è presente in pagina il form:
         <ol>
             <li class="left">
                 <label class="label" for="note">Note *</label><br>
-                <textarea class="textarea" id="note" name="note" rows="5" required></textarea>
+                <!-- textarea => note -->
             </li>
         </ol>
     </fieldset>
@@ -99,9 +81,8 @@ Aggiungiamo se non è presente in pagina il form:
 </form>
 ```
 
-> Rimuoviamo tutto il resto degli oggetti superflui presenti nella "main_section".
+#### Step 2. Implementiamo quindi la nuova funzione saveUser:
 
-Implementiamo quindi la nuova funzione saveUser:
 ```
 /* Gestisce il salvataggio al click dell'utente sul tasto send del form */
 function saveUser (e){
@@ -113,7 +94,8 @@ function saveUser (e){
 }
 ```
 
-La funzione saveUser, richiamata al click sul tasto send, richiama la funzione saveUser() che a sua volta richiama altre due funzioni:
+La funzione saveUser, viene chiamata al click sul tasto send (utilizzando jQuery). 
+La funzione saveUser() quando invocata richiama le seguenti funzioni:
 
 userModel.setData();
 saveLocalStorageData();
@@ -121,26 +103,13 @@ saveLocalStorageData();
 > e.preventDefault() serve per bloccare il comportamento di default del browser al submit del form. 
 > In alcuni casi (es: IE < 9) potrebbe essere necessario anche un return false;
 
-Prima di implementare le le due nuove funzioni richieste dalla funzione saveUser() all'interno del file js/contact.js, aggiungiamo un nuovo metono all'interno del js/main.js.
-
-Questo metodo ci aiuterà a fare controlli su variabili ed oggetti durante i prossimi esercizi.
-```
-/* js/main.js */
-/* Utility functions */
-//controlla se l'oggetto passato non e' vuoto
-function isNotNull( value ){
-    return ( typeof value !== 'undefined' && value !== null );
-}
-
-```
-
 
 #### Step 3. Iplementiamo l'oggetto userModel()
 
-Aggiungiamo la seconda funzione al file contact.js
+Aggiungiamo la seconda nostra funzione al file contact.js
 ```
 /* Oggetto UserModel() */
-function UserModel(  ) {
+function UserModel() {
     //controlla se la variabile data è valorizzata altrimenti la inizializza come oggetto vuoto
     if ( !isNotNull( data )){
       var data = {};
@@ -172,9 +141,19 @@ function UserModel(  ) {
 }
 ```
 
-#### Step 4. Aggiungiamo la funzione saveLocalstorageData( )
+> Questa funzione utilizza un metodo non nativo di Javascript **isNotNull**, questo metodo è definito all'interno del file js/main.js.
 
-Aggiungiamo la terza funzione al file contact.js
+L'oggetto UserModel espone due metodi:
+* setSata
+* getData
+
+Il primo valorizza l'oggetto data, il secondo lo restituisce.
+
+
+#### Step 4. Aggiungiamo la funzione saveLocalstorageData()
+
+
+Aggiungiamo la terza funzione al file contact.js, questa funzione scrive i dati all'interno del browser.
 
 ```
 //salva i dati nel LocalStorage
@@ -186,8 +165,16 @@ function saveLocalstorageData( ){
 }
 ```
 
+L'oggetto **localStorage** espone due metodi usati da questo esercizio:
+* setItem
+* getItem
+
+In questa funzione, utilizzeremo **localStorage.setItem()**, è possibile sperimentare cambiando l'oggetto **localstorage** con **sessionStorage**.
+
+Per maggiori informazioni sulle API: http://www.w3.org/TR/webstorage/
 
 A questo punto non ci resta che inizializzare il nostro oggetto UserModel ed aggiungere un evento al submit del form.
+
 ```
 //inizializziamo il modello
 var userModel = new UserModel;
