@@ -1,9 +1,16 @@
 ### Obiettivo del lab: lavorare con le informazioni sulla geolocalizzazione.
 
-#### Step 1. Cambiamo la release di sviluppo
+#### Step 1. Predisposizione
 
-Il passaggio successivo prevede il cambio del ramo in cui stiamo lavorando.
-Git tiene traccia di tutte le modifiche fatte, quindi per cambiare ramo dobbiamo prima annullare tutte le modifiche fatte sui file che abbiamo modificato con il comando:
+In questo lab utilizzeremo le Geolocation API, alcuni browser possono bloccare l'accesso a queste informazioni se effettuiamo l'accesso diretto da file system, quindi avremo bisogno di un server http.
+
+Per avere una situazione stabile e funzionante puoi aggiornare il tuo sorgente direttamente da questo comando:
+```
+# !bash
+# git checkout geolocation-dev
+```
+
+Git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ramo dobbiamo prima annullare tutte le modifiche fatte sui file che abbiamo modificato. con il comando:
 
 ```
 # !bash
@@ -11,39 +18,16 @@ Git tiene traccia di tutte le modifiche fatte, quindi per cambiare ramo dobbiamo
 ```
 
 > Se vuoi mantenere le modifiche fatte, clona il progetto in una nuova cartella!
+> se invece hai creato nuovi file, devi prima cancellarli.
 
-A questo punto possiamo aggiornare il nostro progetto con il nuovo step
+
+#### Step 2. Facciamo partire il server!
+
+Con il seguente comando, creeremo un nuovo server http, realizzato direttamente con node.js.
 ```
-# !bash
-# git checkout responsive
-```
-
-> facciamo ripartire il server!
->
-> per fermare l'istanza precedente, premi 'CTRL+C'.
-
-
-#### Step 2. Nuovi file del progetto
-
-Aggiungiamo i nuovi file al progetto:
-
-* company.html
-* js/company.js
-
-Aggiungiamo quindi il nuovo collegamento alla pagina company.html nel menù della nostra index.html.
-
-```
-<!-- @index.html -->
-<li><a href="company.html" title="Company">Company</a></li>
+# node server.js
 ```
 
-Nella nuova pagina, che possiamo realizzare copiando il contenuto di index.html includiamo anche il caricamento della libreria js/company.js.
-
-```
-<!-- @company.html -->
-<script src="js/main.js"></script>
-<script src="js/company.js"></script>
-```
 
 #### Step 3. Lavoriamo con le HTML5 Geolocation API
 
