@@ -247,8 +247,7 @@ function calcolaPercorso() {
   }
 ```
 
-Come ultimo passaggio, dopo la definizione del nostro primo marker, possiamo richiamare la funzione appena definita ed effettuare il render sulla mappa
-
+Come ultimo passaggio, rimuoviamo la definizione del nostro primo marker, aggiungendo invece la chiamata alla funzione appena definita per il render sulla nostra mappa:
 ```
 //richiede le informazioni sul percorso
 calcolaPercorso();
