@@ -110,6 +110,16 @@ Aggiungiamo gli stili che devono essere associati ai form nickname e new message
 
 **[screenshot]**
 
+infine aggiungiamo tre semplici classi per cambiare il colore dei messaggi che appariranno in base al tipo di informazione visualizzata.
+
+```
+.user_message{ list-style: none; margin-bottom: 10px; border-bottom: 1px solid #e8e8e8;}
+.in{color: green;}
+.out{color: red;}
+.msg{ color: #888888; }
+```
+
+
 #### Step 4. Implementiamo il nostro codice javascript
 
 Apriamo il file js/helpdesk.js
@@ -212,5 +222,68 @@ function setWSConnection(){
         setDomMessage(event.data);
     }
   }   
+}
+```
+
+A questo punto completiamo il nostro script con le funzioni richiamate dalla 
+```
+//pulisce l'area messaggi alla prima connessione dell'utente.
+function clearDomMessages(){
+  
+  $('.welcome_message_area').hide();
+  $('.title_message_area').show();
+  $('.message_area').empty();
+
+}
+```
+
+
+```
+//scrive i messaggi che arrivano dal server mentre la connessione websocket resta in ascolto
+function setDomMessage( message ){
+
+    var newMessage = jQuery.parseJSON( message ),
+    element = document.createElement('li'),
+    domElement = $('.message_area'),
+    time = '';
+
+    function getTime(){
+      var newTime = new Date(newMessage.time);
+      return newTime.getUTCHours()+":"+newTime.getUTCMinutes();
+    }
+
+    time = getTime();
+
+    element.className = 'user_message'+' ' + newMessage.status;
+    
+    element.appendChild (document.createTextNode("["+time+"] " + newMessage.message) );
+
+    domElement.append( element );
+    domElement.animate({'scrollTop': domElement[0].scrollHeight});
+
+}
+```
+
+```
+//chiude la connessione al server webSocket
+function closeWSConnection(){
+  if (app.connection.status === 'open'){
+    app.connection.close();
+    app.connection.status = 'closed';
+  }
+}
+```
+
+```
+// funzione per inviare i messaggi al server WS
+function sendWsMessage(){
+    
+    var message = $('#message').val();
+    if ( isNotNull( message )){
+        console.log('Invio del messaggio al server: ' + message);
+        app.connection.send(message);
+        $('#message').val('');
+    }
+
 }
 ```
