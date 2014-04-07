@@ -44,7 +44,7 @@ function loadDemo() {
 }
 ```
 
-A questo punto controlliamo che il browser supporti le Geolocation API controllando se il nostro oggetto è valorizzato:
+Al suo interno aggiungiamo il controllo per verificare che il browser supporti le Geolocation API:
 ```
 /* @company.js */
 if(navigator.geolocation) {
@@ -72,9 +72,7 @@ navigator.geolocation.getCurrentPosition(
 #### Step 4. Modifichiamo il DOM
 A questo punto possiamo cambiare il dom del nostro file company.html per ospitare le informazioni che ci arrivano dall'oggetto geolocation.
  
-All'interno della <section class="main_section"></section> lasciamo un solo <article>, rimuoviamo tutto il resto.
-
-All'interno del nostro <article> aggiungiamo dei div specificando una classe/id per ognuno di questi attributi:
+All'interno della <section class="main_section"><article></article></section> aggiungiamo dei div specificando una classe/id per ognuno di questi attributi:
 * accuracy
 * altitude
 * altitudeAccuracy
@@ -115,7 +113,13 @@ Quando sei pronto per fare il primo test, ricorda di aggiungere in fondo al tuo 
 loadDemo();
 ```
 
-> Salva ed aggiorna la pagina http://localhost:8888
+> Salva ed aggiorna la pagina http://localhost:8888 il risultato dovrebbe essere il seguente:
+![browser_question](https://cloud.githubusercontent.com/assets/281553/2632421/46f34474-be64-11e3-89a2-04c0ba6250fa.png)
+
+Se decidiamo di condividere le informazioni con la pagina il risultato sarà il seguente:
+![infodiv](https://cloud.githubusercontent.com/assets/281553/2632351/71efa60a-be63-11e3-8dbf-fa846ceb8616.png)
+
+
 
 ### Integriamo le Google API
 
@@ -128,20 +132,17 @@ Includiamo la libreria nel file company.html
 <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC3nvub6YdbJZLIKdNjcVDfh2vPbI60vus&sensor=false"></script>
 ```
 
-Per funzionare, le api di google hanno bisogno di una chiave, in questo caso ne è stata generata una generica che trovi già all'interno del codice.
-
-
+Per funzionare, le api di google hanno bisogno di una APIKey, in questo caso è stata generata una generica che trovi già all'interno del codice.
 
 #### Step 2. Predisposizione dell'area per far ospitare la mappa
 
-rimuoviamo il tag figure con tutto il suo contenuto dal banner centrale:
+Dobbiamo predisporre la nostra pagina HTML ad ospitare la mappa da visualizzare all'interno della pagina.
+Sostituiamo la <section clss="banner_section"></section> con il nuovo codice:
 ```
-<section id="map-canvas" class="map_section">
-   
-</section>
+<section id="map-canvas" class="map_section"></section>
 ```
 
-quindi aggiungiamo una nuova regola all'interno del nostro css:
+Aggiungiamo una nuova regola all'interno del nostro css:
 ```
 .map_section { width: 880px; background: #fff url('../img/loader.gif') center center no-repeat; border-bottom: 1px solid #ccc; padding: 0 40px; height: 440px;}
 ```
