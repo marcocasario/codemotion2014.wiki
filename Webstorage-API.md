@@ -1,27 +1,28 @@
 ### Webstorage API - Communication API - Networking API
-Obiettivo del lab: 
-Storicizzare dati all'interno del browser utilizzando l'oggetto localstorage
-Caricamento di un'immagine rascinandola all'interno della pagina web nell'area predisposta
-Controlliamo lo stato della connessione per prevenire eventuali perdite di dati
 
-#### Step 1. Cambiamo la release di sviluppo
-Il passaggio successivo potrebbe prevedere il cambio del ramo in cui stiamo lavorando.
-Se decidiamo di farlo dobbiamo prima di tutto annullare tutte le modifiche fatte sui file che abbiamo modificato con il comando:
-```
-# git checkout [nomefile]
-```
+In questa esercitazione vedremo come funzionano e come applicare le Webstorage API, combinandole con le nuove XHR2 e le Networking API.
 
-> Se vuoi mantenere le modifiche che hai fatto, puoi sempre clonare il progetto in una nuova cartella!
+Utilizzeremo l'oggetto localstorage per storicizzare dati all'interno del browser. 
+Vedremo come funziona il caricamento di un'immagine trascinandola all'interno della pagina web dal proprio desktop.
+Alla fine utilizzeremo le librerie per controllare lo stato della connessione per capire come prevenire eventuali perdite di dati.
 
-A questo punto possiamo aggiornare il nostro progetto con il nuovo step
+#### Step 1. Predisposizione
+Per avere una situazione stabile e funzionante puoi aggiornare il tuo sorgente direttamente da questo comando:
 ```
-# git checkout geolocation
+# !bash
+# git checkout webstorage-dev
 ```
 
-> facciamo partire il server!
->
-> per fermare l'istanza precedente, premi 'CTRL+C'.
+Git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ramo dobbiamo prima annullare tutte le modifiche fatte sui file che abbiamo modificato con il comando:
+```
+# !bash
+# git checkout *
+```
 
+> Se vuoi mantenere le modifiche fatte, fai commit delle tue modifiche oppure clona il progetto in una nuova cartella!
+> se invece hai creato nuovi file, devi prima cancellarli.
+
+Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/webstorage-dev
 
 ***
 
