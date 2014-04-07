@@ -19,5 +19,34 @@ Sempre con un approccio Mobile First, la nostra seconda media query che vogliamo
 @media only screen and (min-width: 480px) and (max-width: 767px) {
 
 }
+```
+
+#### Step.3 Applichiamo le modifiche progettate
+
+Come abbiamo già fatto per la parte smartphone, al suo interno implementeremo le istruzioni per definire il comportamento dei componenti principali:
+
+* container
+* header
+* main_section
+* aside
+* footer
+
+Il layout anche a questa risoluzione si dovrà sviluppare verticalmente, con tutti gli elementi renderizzati uno sotto l'altro. 
+Il menù ed il banner centrale continueranno a rimanere nascosti, mostreremo solo le immagini delle notizie centrali, mentre quelle inserite all'interno dell'aside resteranno non renderizzate. 
+
+Il "#container" in questo caso avrà una larghezza massima di: 480px.
+Il resto degli oggetti all'interno della nostra pagina (#header, .main_section, #aside, #footer) avranno una dimensione di: 440px;
+
+
+Le immagini del corpo centrale della pagina avranno una dimensione di circa 417px senza impostare alcun allineamento.
 
 ```
+.main_section .article .figure { 
+   width: 417px; 
+   float: none; 
+}
+```
+
+A questo punto non ci resta che regolare tutti i margini dei nostri oggetti all'interno della pagina per avere un risultato come questo:
+
+![step3](https://cloud.githubusercontent.com/assets/281553/2631087/5ee60586-be54-11e3-8be7-f9a97f582c4f.png)
