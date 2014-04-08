@@ -51,7 +51,7 @@ L'approccio mobile first (o mobile up) è quello che parte dalla progettazione d
 
 
 #### Step 1. Aprire la pagina
-Aprire nel browser la pagina index.html
+Aprire nel browser la pagina index.html (dalla cartella codemotion2014-responsive-dev)
 
 Aprire il codice sorgente e studiare velocemente la struttura semantica della pagina.
 
