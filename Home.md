@@ -11,3 +11,4 @@ Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javasc
 * Modulo 8: JavaScript Performance Optimization[Unit Testing](Unit Testing)
 * Modulo 9: JavaScript Dependencies & MVC Design Pattern [Minifizzazione](Minifizzazione)
 * Modulo 10: Performance [Ottimizzazione (Chrome Dev Tools)](Ottimizzazione)
+* BONUS: Minify with Grunt and Uglify
