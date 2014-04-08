@@ -53,6 +53,8 @@ A questo punto possiamo installare tutti i pacchetti necessari:
 
 ```
 npm install grunt-contrib-uglify
+npm install grunt-contrib-imagemin --save-dev
+npm install grunt-contrib-cssmin --save-dev
 ```
 
 
