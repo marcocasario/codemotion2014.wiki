@@ -32,7 +32,7 @@ Installato nodejs avremo a disposizione la gestione dei pacchetti direttamente d
 DOVE HA INSTALLATO IL TEMPLATE ? COME POSSO VERIFICARE CHE TUTTO SIA STATO INSTALLATO?
  
 #### Inizializzare il progetto
-Ora siamo tutti gli strumenti necessari per inizializzare il progetto con il comando:
+Ora abbiamo tutti gli strumenti necessari per inizializzare il progetto con il comando:
 
 Creiamo una nuova cartella "codemotion"
 ```
