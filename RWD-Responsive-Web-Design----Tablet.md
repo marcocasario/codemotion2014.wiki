@@ -149,3 +149,30 @@ La barra di destra (aside) si sposta subito dopo le notizie principali, occupand
 
 >Aggiorniamo la pagina all'interno del browser, il risultato dovrebbe essere molto simile a questo:
 ![bottomtablet](https://cloud.githubusercontent.com/assets/281553/2631459/421096c4-be59-11e3-8c0e-74e38ebd681f.png)
+
+
+#### BONUS: Convertire tutte le misure assolute in misure relative
+
+Aprire il browser e lanciare la seguente url: http://nerd.vasilis.nl/code/measure-help/
+
+Questo semplice tool ci fa capire meglio come il contentuo si dispone in base all'aumentare o diminuire degli em, ovvero dell'area di visualizzazione relativa.
+
+Riferimenti: http://webtypography.net/
+
+La regola è:
+
+target / context
+
+Dove target è il breakpoint mentre il context è la dimensione del base font che setto a 16 px.
+
+Esempio:
+
+@media all and (max-width: 25em) { /* 400/16 */
+
+@media screen and (min-width: 37.5em) { /* 600 / 16 */
+
+@media screen and (min-width: 51.875em) { /* 830/16 */
+
+@media all and (min-width: 62.5em) { /* 1000/16 */
+
+@media screen and (min-width: 75em) { /* 1200/16 */
