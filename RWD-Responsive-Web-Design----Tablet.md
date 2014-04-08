@@ -3,7 +3,17 @@
 Come fatto per la sezione smartphone, analizziamo e progettiamo il comportamento della nostra pagina con una risoluzione più grande, decidiamo in che modo il contenuto deve disporsi all'interno della pagina.
 
 ### Small Tablet
-#### Step.1 Apriamo la pagina (QUALE PAGINA ????? CHI NON HA FINITO LA PRECEDENTE ESERCITAZONE ????)
+
+Per avere un versione stabile, pulita e pronta per questa esercitazione, puoi scaricare l'archivio da questo link https://github.com/marcocasario/codemotion2014/tree/responsive-tablet-dev.
+Oppure puoi spostare il tuo ramo di sviluppo sul branch responsive-tablet-dev:
+```
+git checkout responsive-tablet-dev
+```
+
+#### Step.1 Apriamo la pagina 
+
+Apriamo la nostra index.html sul browser.
+
 Portiamola alla risoluzione tablet (almeno 600px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool. 
 
 
