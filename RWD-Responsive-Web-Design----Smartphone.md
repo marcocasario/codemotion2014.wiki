@@ -74,9 +74,11 @@ Definiamo quindi i seguenti punti
 
 #### Step 5. Implementiamo il comportamento desiderato del contenuto alle basse risoluzioni
 
-Una volta definito in che modo pa pagina dovrà visualizzarsi all'interno del browser, si comincia con la progettazione della prima media query, quella che definirà come il contnenuto dovrà disporsi nella viewport del browser.
+Una volta definito in che modo la pagina dovrà visualizzarsi all'interno del browser, si comincia con la progettazione della prima media query, quella che definirà come il contenuto dovrà disporsi nella viewport del browser.
 
-!!!!! SPECIFICARE COME DOVREBBE COMPORTARSI A QUELLA RISOLUZIONE LA PAGINA. !!!!!!
+Visto che lo spazio è decisamente ridotto, non mostreremo immagini (tranne il logo).
+Tutto il contenuto avrà una disposizione verticale.
+Tutti i contenitori riducono la propria dimensione in modo tale che la barra orizzontale non venga mai visualizzata.
 
 ### Applichiamo le media query per smartphone
 
