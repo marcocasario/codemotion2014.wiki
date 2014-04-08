@@ -34,7 +34,11 @@ Per verificare che tutto sia andato a buon fine, all'interno del nostro progetto
 
 #### Step 3 Il nuovo server nel dettaglio
 
-```/* websocket server */
+```
+//modulo websocket
+ws = require("nodejs-websocket"),
+
+/* websocket server */
 var server = ws.createServer(function (connection) {
   var nowTime = new Date();
   var newMessage = {status: "", message: "", time: nowTime.toJSON() };
@@ -68,7 +72,8 @@ function broadcast(str) {
   server.connections.forEach(function (connection) {
     connection.sendText(str);
   });
-}```
+}
+```
 
 #### Step 3. Il codice HTML
 
