@@ -14,26 +14,28 @@ In questa esercitazione vedremo come utilizzare le connessioni Websocket di HTML
 
 
 #### Step 2. Il modulo nodejs-websocket
-La versione del server realizzato in node js, in questo esercizio deve essere modificata.
-La prima versione rispondeva alla porta indicata oppure alla porta 8888.
-In questo caso dobbiamo creare una nuova porta, che ci consenta di aprire una connessione websocket con il client che apre la pagina web.
+La versione precedente del server realizzato in node js non espone connessioni WebSocket. In questo esercizio ci serve una nuova versione.
+
+> La nuova versione apre una connessione websocket all'indirizzo: localhost:8890
+> Se la porta è occupata, potete cambiarla aprendo il file server.js che trovate nella root directory 
+
 
 ####  Installiamo il nuovo modulo
 
-Per poter funzionare, il server websocket ha bisogno di un nuovo modulo, che non è installato di default da node.js.
-Direttamente da command line, installiamolo utilizzando il gestore di pacchetti npm di nodejs:
+Per poter funzionare, il server websocket realizzato con nodejs ha bisogno di un nuovo modulo, che non viene installato di default da node.js.
+Installiamolo direttamente da command line, utilizzando sempre `npm`:
 ```
 # npm install nodejs-websocket
 ```
 
-Per verificare che tutto sia andato a buon fine, all'interno del nostro progetto è stata creata una nuova cartella node_modules. Al suo interno è stata creata un'altra cartella nodejs-websocket.
+Per verificare che tutto sia andato a buon fine, all'interno del nostro progetto è stata creata una nuova cartella node_modules. Se esploriamo il contenuto di questa cartella possiamo vedere al suo interno una cartella `nodejs-websocket`.
 
 ![node_modules](https://cloud.githubusercontent.com/assets/281553/2637819/7d34cf56-bea2-11e3-82bf-424d48ea5eba.png)
 
 
 #### Step 3. Il codice HTML
 
-Creiamo una nuova area dove saranno visualizzati i messaggi, sostituiamo l'attuale 
+Creiamo una nuova area dove saranno visualizzati i messaggi, sostituiamo il codice attuale:
 
 ```
 <section class="banner_section"></section>
@@ -48,8 +50,12 @@ con il seguente codice:
 </section>
 ```
 
+Possiamo notare come siano cambiati gli id e le classi degli oggetti.
+Il primo ospita l'intera area, il secondo visualizzerà tutti i messaggi che saranno inviati dal server.
 
-All'interno del nostro <article> inseriremo invece le informazioni necessarie per dare la possibilità all'utente di scegliere un nickname e una volta effettuato il "login" di inviare un nuovo messaggio.
+
+
+All'interno del nostro <article> inseriremo invece le informazioni necessarie per dare la possibilità all'utente di scegliere un nickname, ed una volta effettuato il "login" di inviare un nuovo messaggio.
 
 Ecco il codice per fare il login:
 ```
@@ -67,7 +73,6 @@ Ecco il codice per fare il login:
 </form>
 </article>
 ```
-
 
 Aggiungiamo subito dopo anche il codice per scrivere un nuovo messaggio:
 ```
@@ -96,7 +101,7 @@ Effettuati questi passaggi il risultato ottenuto sarà molto simile a questo:
 ![websocket_1](https://cloud.githubusercontent.com/assets/281553/2637806/477fead0-bea2-11e3-9f87-fb0f6b992798.png)
 
 
-#### Step 4. Modifichiamo il css
+#### Step 4. Modifichiamo i css
 
 aggiungiamo una nuova regola per il contenitore ed il box che ospiterà i messaggi che arrivano dal server.
 ```
@@ -139,7 +144,7 @@ var app = {
 ```
 
 In questa occasione, utilizziamo Modernizr per controllare se è disponibile la connessione websocket.
-Creiamo quindi una nuova parte di codice che sarà istanziata non appena il documento è pronto utilizzando jQuery:
+Creiamo quindi una nuova parte di codice che sarà istanziata non appena il documento è pronto, utilizzando jQuery:
 ```
 $(document).ready( function (){
 
@@ -179,7 +184,7 @@ $('#form_message').submit(function (event) {
 });
 ```
 
-Se ci concentriamo sul codice scritto per l'invio del form relativo al nickname, possiamo notare come prima della funzione setWSConnection() venga richiamata la setNickname(), vediamo di seguito cosa fa:
+> Se ci concentriamo sul codice scritto per l'invio del form relativo al nickname, possiamo notare come prima della funzione setWSConnection() venga richiamata la setNickname(), vediamo nel dettaglio di cosa si occupa:
 
 ```
 //valorizza l'oggetto app.nickname
@@ -229,9 +234,9 @@ function setWSConnection(){
 }
 ```
 
-A questo punto completiamo il nostro script con le funzioni richiamate dalla 
+Completiamo il nostro script con le funzioni richiamate dalla `setWSConnection()`
 ```
-//pulisce l'area messaggi alla prima connessione dell'utente.
+//ripulisce l'area messaggi alla prima connessione dell'utente.
 function clearDomMessages(){
   
   $('.welcome_message_area').hide();
@@ -291,6 +296,9 @@ function sendWsMessage(){
 
 }
 ```
+
+Di seguito alcuni screenshot con il rusultato ottenuto.
+
 #### Login degli utenti
 ![websocket_login](https://cloud.githubusercontent.com/assets/281553/2637788/0a3a9472-bea2-11e3-9bb1-bda824c916d4.png)
 
