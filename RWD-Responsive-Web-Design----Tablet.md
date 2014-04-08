@@ -22,7 +22,10 @@ Definiamo quindi i seguenti punti:
 * qual'è il suo comportamento.
 * come si deve disporre il contenuto.
 
-!?!?!?!??! SPIEGARE COSA DEVE SUCCEDERE !?!?!?!?
+Anche a questa risoluzione lo spazio è ancora abbastanza ridotto, mostreremo solo le immagini all'interno delle notizie principali.
+Il banner resterà nascosto.
+Tutto il contenuto avrà una disposizione verticale.
+Tutti i contenitori adattano la propria dimensione in modo tale che la barra orizzontale non venga mai visualizzata.
 
 
 #### Step.2 Applichiamo le media query per tablet
