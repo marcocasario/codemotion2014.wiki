@@ -12,6 +12,9 @@ Definiamo quindi i seguenti punti:
 * qual'è il suo comportamento.
 * come si deve disporre il contenuto.
 
+!?!?!?!??! SPIEGARE COSA DEVE SUCCEDERE !?!?!?!?
+
+
 #### Step.2 Applichiamo le media query per tablet
 Sempre con un approccio Mobile First, la nostra seconda media query che vogliamo intercettare è quella che scatta ad una risoluzione tra 480px e 767px.
 
