@@ -2,7 +2,7 @@
 Il mediaQuery Bookmarklet è uno strumento utile in fase di progettazione e di test delle mediaqueries.
 
 
-#### Step 1. Installare mediaQuery bookmarklet
+#### Step 1. Installare mediaQuery bookmarklet su Chrome
 
 > Il tool funziona su:
 > * Chrome 9+
