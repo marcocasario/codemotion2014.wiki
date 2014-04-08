@@ -76,6 +76,7 @@ Definiamo quindi i seguenti punti
 
 Una volta definito in che modo pa pagina dovrà visualizzarsi all'interno del browser, si comincia con la progettazione della prima media query, quella che definirà come il contnenuto dovrà disporsi nella viewport del browser.
 
+!!!!! SPECIFICARE COME DOVREBBE COMPORTARSI A QUELLA RISOLUZIONE LA PAGINA. !!!!!!
 
 ### Applichiamo le media query per smartphone
 
