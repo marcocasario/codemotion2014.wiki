@@ -77,8 +77,9 @@ Definiamo quindi i seguenti punti
 Una volta definito in che modo la pagina dovrà visualizzarsi all'interno del browser, si comincia con la progettazione della prima media query, quella che definirà come il contenuto dovrà disporsi nella viewport del browser.
 
 Tenendo sempre in considerazione che lo spazio è decisamente ridotto, non mostreremo immagini all'interno delle notizie.
+Il banner viene nascosto.
 Tutto il contenuto avrà una disposizione verticale.
-Tutti i contenitori riducono la propria dimensione in modo tale che la barra orizzontale non venga mai visualizzata.
+Tutti i contenitori adattano la propria dimensione in modo tale che la barra orizzontale non venga mai visualizzata.
 
 ### Applichiamo le media query per smartphone
 
