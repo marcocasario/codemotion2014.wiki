@@ -23,8 +23,89 @@ Altrimenti, visto che git tiene traccia di tutte le modifiche fatte in locale, q
 > se invece hai creato nuovi file, devi prima cancellarli.
 
 Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/geolocation-dev
+#### Step 2. Analizziamo il server
 
-#### Step 2. Facciamo partire il server!
+Di seguito è possibile dare uno sguardo al server che utilizzeremo durante le esercitazioni:
+```
+/* variabili utilizzate dal server */
+var http = require("http"),
+    
+    //modulo per la gestione delle URL
+    url = require("url"),
+    
+    //modulo per la gestione dei percorsi 
+    path = require("path"),
+    
+    //modulo per filesystem
+    fs = require("fs"),
+    
+    //modulo websocket
+    ws = require("nodejs-websocket"),
+    
+    //se la porta viene specificata come argomento la utilizza altrimenti imposta la porta di default 8888
+    port = process.argv[2] || 8888,
+
+    //impostiamo il file di default in caso di file non trovato
+    file404 = '404.html';
+ 
+/* webserver */
+http.createServer(function(request, response) {
+  var uri = url.parse(request.url).pathname
+    , filename = path.join(process.cwd(), uri);
+  
+  /* Restituisce il content type in base all'estensione del file richiesta */
+  function getContentType( filename ){
+    //JS
+    if (filename.indexOf('.js') != -1){return {'Content-Type': 'text/javascript'}
+    //CSS
+    }else if ( filename.indexOf('.css') != -1 ){return {'Content-Type': 'text/css'};
+    //HTML
+    }else if (filename.indexOf('.html') != -1 ){return {'Content-Type': 'text/html'};
+    //JPG
+    }else if (filename.indexOf('.jpg') != -1){return {'Content-type':'image/jpg'};
+    //PNG
+    }else if (filename.indexOf('.png') != -1){return {'Content-type':'image/png'};
+    //GENERICO
+    }else{return {'Content-Type': 'text/plain'};}
+  }
+
+  /* controlla se il path/file richiesto esiste e lo restituisce all'interno della response.
+  * altrimenti restituisce il file 404
+  */
+  path.exists(filename, function(exists) {
+    var nowTime = new Date(),
+    contentType = '';
+    //
+    if(!exists) {filename = path.join(process.cwd(), file404);}
+    //se non e' stato richiesto un file specifico restituisce il file index.html
+    if (fs.statSync(filename).isDirectory()) {filename += '/index.html';}
+    //legge il file ed inizializza l aresponse con il relativo content-type
+    fs.readFile(filename, "binary", function(err, file) {
+      //in caso di errore generico la response scrive il suo errore
+      if(err) {
+        response.writeHead(500, {"Content-Type": "text/plain"});
+        response.write(err + "\n");
+        response.end();
+        return;
+      }
+      //scrive il log
+      console.log(nowTime + "# Serve file:" + filename);
+      //recupera il content-type
+      contentType = getContentType( filename );
+      //scrive la response con il content-type
+      response.writeHead(200, contentType);
+      //aggiunge il contenuto del file all'interno della response
+      response.write(file, "binary");
+      //chiude la response
+      response.end();
+    });
+  });
+}).listen(parseInt(port, 10));
+console.log("Static file server running at\n  => http://localhost:" + port + "/\nCTRL + C to shutdown");
+```
+
+
+#### Step 3. Facciamo partire il server!
 
 Spostiamoci nella cartella principale del progetto, da qui lanciamo l'istanza del server http realizzato con node js con il seguente comando:
 ```
@@ -33,7 +114,7 @@ Spostiamoci nella cartella principale del progetto, da qui lanciamo l'istanza de
 ![schermata 2014-04-07 alle 16 23 14](https://cloud.githubusercontent.com/assets/281553/2632009/398f74b4-be60-11e3-99ef-e946829aa7e8.png)
 
 
-#### Step 3. Lavoriamo con le HTML5 Geolocation API
+#### Step 4. Lavoriamo con le HTML5 Geolocation API
 
 Apriamo il file js/company.js, ed aggiungiamo una nuova funzione per la nostra pagina web.
 
@@ -70,7 +151,7 @@ navigator.geolocation.getCurrentPosition(
 ```
 
 
-#### Step 4. Modifichiamo il DOM
+#### Step 5. Modifichiamo il DOM
 A questo punto possiamo cambiare il dom del nostro file company.html per ospitare le informazioni che ci arrivano dall'oggetto geolocation.
  
 All'interno della <section class="main_section"><article></article></section> aggiungiamo dei div specificando una classe/id per ognuno di questi attributi:
@@ -123,6 +204,8 @@ Il risultato sarà il seguente:
 
 Se non dovesse comparire nulla potete impostare a mano questo settaggio:
 [Gestire le impostazioni di Location nei Settings di Chrome](https://support.google.com/chrome/answer/142065?hl=en)
+
+***
 
 ### Integriamo le Google API
 
