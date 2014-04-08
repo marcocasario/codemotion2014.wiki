@@ -9,5 +9,5 @@ Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javasc
 * Modulo 7: [CSS Preprocessors](CSS Preprocessors)
 * Modulo 8: JavaScript Performance Optimization
 * Modulo 9: JavaScript Dependencies & MVC Design Pattern
-* Modulo 10: Performance Ottimizzazione Chrome Dev Tools
+* Modulo 10: Analisi delle Performance con Chrome Dev Tools
 * BONUS: [Minifizzazione](Minifizzazione) with Grunt and Uglify
