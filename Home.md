@@ -7,7 +7,7 @@ Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javasc
 * Modulo 5: [Webstorage API](Webstorage API)
 * Modulo 6: [Websocket API](Websocket API)
 * Modulo 7: [CSS Preprocessors](CSS Preprocessors)
-* Modulo 8: JavaScript Performance Optimization[Unit Testing](Unit Testing)
+* Modulo 8: JavaScript Performance Optimization
 * Modulo 9: JavaScript Dependencies & MVC Design Pattern
 * Modulo 10: Performance [Ottimizzazione (Chrome Dev Tools)](Ottimizzazione)
 * BONUS: [Minifizzazione](Minifizzazione) with Grunt and Uglify
