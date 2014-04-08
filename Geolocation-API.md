@@ -22,7 +22,7 @@ Altrimenti, visto che git tiene traccia di tutte le modifiche fatte in locale, q
 > Se vuoi mantenere le modifiche fatte, fai commit oppure clona il progetto in una nuova cartella!
 > se invece hai creato nuovi file, devi prima cancellarli.
 
-Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/responsive-dev
+Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/geolocation-dev
 
 #### Step 2. Facciamo partire il server!
 
