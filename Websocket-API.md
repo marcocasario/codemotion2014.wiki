@@ -34,17 +34,23 @@ Per verificare che tutto sia andato a buon fine, all'interno del nostro progetto
 
 #### Step 3 Il nuovo server nel dettaglio
 
+Di seguito è possibile dare uno sguardo al server che utilizzeremo in questo esercizio:
 ```
-//modulo websocket
+//includiamo il nuvo modulo websocket installato
 ws = require("nodejs-websocket"),
 
 /* websocket server */
+//creiamo una nuova istanza websocket
 var server = ws.createServer(function (connection) {
+  //valorizziamo le variabili nowTime per avere on oggetto di tipo data sempre a disposizione 
   var nowTime = new Date();
+  // new message per ospitare l'oggetto message
   var newMessage = {status: "", message: "", time: nowTime.toJSON() };
   
+  //impostiamo il nickname alla connessione a null
   connection.nickname = null;
 
+  //ad ogni messaggio ricevuto ne inviamo uno in broadcast a tutti gli utenti collegati
   connection.on("text", function (str) {
     if(connection.nickname === null) {
       connection.nickname = str;
@@ -57,23 +63,30 @@ var server = ws.createServer(function (connection) {
       broadcast(JSON.stringify(newMessage));
     }
   });
+  //mettiamo il server in ascolto su eventuali chiusure di connessione
   connection.on("close", function () {
     newMessage.status="out"
     newMessage.message= connection.nickname +":  è uscito";
     broadcast(JSON.stringify(newMessage));
   });
+  //mettiamo il server in ascolto su eventuali errori generici
   connection.on("error", function (e) {
     console.error(nowTime + "# Error:" + connection.nickname, e);
     connection.close();
   });
 });
+//mettiamo in ascolto il server sulla porta 8890
 server.listen(8890);
+
+//questa funzione ci permette di ciclare per tutti gli utenti connessi ed inviare il relativo messaggio in broadcase
 function broadcast(str) {
   server.connections.forEach(function (connection) {
     connection.sendText(str);
   });
 }
 ```
+
+
 
 #### Step 3. Il codice HTML
 
