@@ -26,6 +26,8 @@ Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.
 
 #### Step 2. Facciamo partire il server!
 
+!!?!?!?!?! IN CHE CARTELLA DEVO METTERMI PER LANCIARE IL FILE SERVER.JS ?!?!!??!?!?!?
+
 Con il seguente comando, creeremo un nuovo server http, realizzato direttamente con node.js.
 ```
 # node server.js
