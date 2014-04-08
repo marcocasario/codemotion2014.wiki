@@ -2,7 +2,7 @@
 In questa esercitazione vedremo come utilizzare le connessioni Websocket di HTML5 realizzando una chat.
 
 
-#### Step 1. Predisposizione
+#### Step 1. Predisponiamo il nostro ambiente
 ```
 # git checkout websocket-dev
 ```
