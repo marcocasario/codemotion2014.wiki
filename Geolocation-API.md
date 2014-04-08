@@ -123,7 +123,8 @@ loadDemo();
 Il risultato sarà il seguente:
 ![infodiv](https://cloud.githubusercontent.com/assets/281553/2632351/71efa60a-be63-11e3-8dbf-fa846ceb8616.png)
 
-
+Se non dovesse comparire nulla potete impostare a mano questo settaggio:
+[Gestire le impostazioni di Location nei Settings di Chrome](https://support.google.com/chrome/answer/142065?hl=en)
 
 ### Integriamo le Google API
 
