@@ -3,7 +3,7 @@
 Come fatto per la sezione smartphone, analizziamo e progettiamo il comportamento della nostra pagina con una risoluzione più grande, decidiamo in che modo il contenuto deve disporsi all'interno della pagina.
 
 ### Small Tablet
-#### Step.1 Apriamo la pagina
+#### Step.1 Apriamo la pagina (QUALE PAGINA ????? CHI NON HA FINITO LA PRECEDENTE ESERCITAZONE ????)
 Portiamola alla risoluzione tablet (almeno 600px) restringendo la finestra del browser e leggendo i valori nel box del mediaQuery tool. 
 
 
