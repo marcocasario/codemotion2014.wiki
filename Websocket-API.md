@@ -32,7 +32,7 @@ Per verificare che tutto sia andato a buon fine, all'interno del nostro progetto
 
 ![node_modules](https://cloud.githubusercontent.com/assets/281553/2637819/7d34cf56-bea2-11e3-82bf-424d48ea5eba.png)
 
-#### Step 3 Il nuovo server nel dettaglio
+#### Step 3. Il nuovo server nel dettaglio
 
 Di seguito è possibile dare uno sguardo al server che utilizzeremo in questo esercizio:
 ```
@@ -88,7 +88,7 @@ function broadcast(str) {
 
 
 
-#### Step 3. Il codice HTML
+#### Step 4. Il codice HTML
 
 Creiamo una nuova area dove saranno visualizzati i messaggi, sostituiamo il codice attuale:
 
@@ -156,7 +156,7 @@ Effettuati questi passaggi il risultato ottenuto sarà molto simile a questo:
 ![websocket_1](https://cloud.githubusercontent.com/assets/281553/2637806/477fead0-bea2-11e3-9f87-fb0f6b992798.png)
 
 
-#### Step 4. Modifichiamo i css
+#### Step 5. Modifichiamo i css
 
 aggiungiamo una nuova regola per il contenitore ed il box che ospiterà i messaggi che arrivano dal server.
 ```
@@ -184,7 +184,7 @@ infine aggiungiamo tre semplici classi per cambiare il colore dei messaggi che a
 ```
 
 
-#### Step 4. Implementiamo il nostro codice javascript
+#### Step 6. Implementiamo il nostro codice javascript
 
 Apriamo il file js/helpdesk.js
 
@@ -289,7 +289,7 @@ function setWSConnection(){
 }
 ```
 
-Completiamo il nostro script con le funzioni richiamate dalla `setWSConnection()`
+#### Step 7. Completiamo il nostro script con le funzioni richiamate dalla `setWSConnection()`
 ```
 //ripulisce l'area messaggi alla prima connessione dell'utente.
 function clearDomMessages(){
