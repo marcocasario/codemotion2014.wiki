@@ -29,7 +29,7 @@ Installato nodejs avremo a disposizione la gestione dei pacchetti direttamente d
 ```
 # npm install -g generator-h5bp
 ```
-DOVE HA INSTALLATO IL TEMPLATE ? COME POSSO VERIFICARE CHE TUTTO SIA STATO INSTALLATO?
+
  
 #### Inizializzare il progetto
 Ora abbiamo tutti gli strumenti necessari per inizializzare il progetto con il comando:
