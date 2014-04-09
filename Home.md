@@ -11,3 +11,13 @@ Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javasc
 * Modulo 9: JavaScript Dependencies & MVC Design Pattern
 * Modulo 10: Analisi delle Performance con Chrome Dev Tools
 * BONUS: [Minifizzazione](Minifizzazione) with Grunt and Uglify
+
+
+SLIDE DEL CORSO (pwd marcocasario)
+https://www.dropbox.com/sh/edmhssfls38obws/AD-Ya7-YIa
+
+HTML5 Solutions Book
+https://www.dropbox.com/s/95q4uv4zbzgxc61/HTML5_Solutions.pdf
+
+CSS3 Solutions Book
+https://www.dropbox.com/s/6218wptg9kijue0/CSS3_Solutions_Complete.pdf
