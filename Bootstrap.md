@@ -46,7 +46,7 @@ Spostiamoci al suo interno e lanciamo il comando:
 
 ![h5bp](https://cloud.githubusercontent.com/assets/281553/2622276/d299a322-bc9f-11e3-91a7-439edc7a45af.png)
 
-Il comando appena eseguito crea un progetto vuoto con tutte le risorse necessarie.
+Il comando appena eseguito crea un progetto vuoto con tutte le risorse necessarie all'interno della cartella codemotion.
 
 Analizziamo il contenuto del progetto con tutte le librerie scaricate.
 
