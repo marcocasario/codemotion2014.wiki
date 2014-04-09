@@ -7,6 +7,8 @@ In questa esercitazione vedremo come utilizzare le connessioni Websocket di HTML
 # git checkout websocket-dev
 ```
 
+https://github.com/marcocasario/codemotion2014/tree/websocket-dev
+
 > facciamo partire il server!
 >
 > per fermare l'istanza precedente, premi 'CTRL+C'.
