@@ -44,9 +44,12 @@ Spostiamoci al suo interno e lanciamo il comando:
 # yo h5bp
 ```
 
+Il comando appena eseguito scarica ed inizializza all'interno della cartella codemotion un progetto vuoto (boilerplate) con tutte le risorse necessarie per un nuovo progetto.
+
+Il comando ci chiede se vogliamo includere la documentazione o meno, qualsiasi sia la vostra scelta il risultato sarà molto simile a questo:
 ![h5bp](https://cloud.githubusercontent.com/assets/281553/2622276/d299a322-bc9f-11e3-91a7-439edc7a45af.png)
 
-Il comando appena eseguito crea un progetto vuoto con tutte le risorse necessarie all'interno della cartella codemotion.
+
 
 Analizziamo il contenuto del progetto con tutte le librerie scaricate.
 
@@ -67,16 +70,18 @@ e cliccare quindi su Download ZIP
 
 Chi preferisce utilizzare git può clonare il progetto direttamente da questo indirizzo: https://github.com/marcocasario/codemotion2014/tree/responsive-dev
 
-oppure utilizzando il comando da shell:
+oppure utilizzando la riga di comando:
 ```
 # git clone https://github.com/marcocasario/codemotion2014.git
 ```
 
 ![gitclone](https://cloud.githubusercontent.com/assets/281553/2628977/d1c0e37e-be30-11e3-821b-c06f027a4fc0.png)
 
-spostiamoci dentro la cartella 'codemotion2014' creata automaticamente dal comando 'git clone'. 
+Il comando eseguito crea una nuova cartella "codemotion2014", spostiamoci quindi dentro la cartella 'codemotion2014'. 
 
-A questo punto possiamo spostarci all'interno del ramo di sviluppo:
+Il prossimo passaggio sarà quello di spostarci sul ramo che ci permette di lavorare sul secondo modulo.
+
+Sempre da riga di comando, lancia il comando:
 ```
 # git checkout responsive-dev
 ```
