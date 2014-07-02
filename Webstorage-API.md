@@ -22,7 +22,9 @@ Git tiene traccia di tutte le modifiche fatte in locale, quindi per cambiare ram
 > Se vuoi mantenere le modifiche fatte, fai commit delle tue modifiche oppure clona il progetto in una nuova cartella!
 > se invece hai creato nuovi file, devi prima cancellarli.
 
-Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: https://github.com/marcocasario/codemotion2014/tree/webstorage-dev
+Se non vuoi utilizzare git puoi scaricare l'archivio zip da qui: 
+https://github.com/marcocasario/codemotion2014/tree/webstorage-dev
+
 
 ***
 
@@ -41,6 +43,11 @@ Aggiungiamo il form utilizzando i nuovi input type di HTML5:
 * textarea class="textarea" id="note" name="note" il campo deve essere obbligatorio
 
 > per maggiori informazioni sui nuovi input type di HTML5 puoi consultare questo link http://www.w3.org/html/wg/drafts/html/master/forms.html
+
+
+L'esempio riportato di seguito ha la struttura del form da inserire all'interno della nostra pagina contact.html.
+
+Il form non ha i campi per l'inserimento dei dati, sostituisci i commenti che trovi all'interno dell'esempio con gli input del form (<!-- input => firstname -->).
 
 ```
 <form id="form" class="form_box">
