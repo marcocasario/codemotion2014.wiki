@@ -23,7 +23,7 @@ Dovo aver aggiunto il bookmark sulla barra, per utilizzarlo sarà sufficiente cl
 
 
 #### Step 2. Usare il bookmarklet
-Una volta lanciato il bookmarklet mostrerà una nuova piccola "finestra" sul browser con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
+Una volta lanciato il bookmarklet mostrerà una nuova piccola "finestra" all'interno della pagina web con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
 
 ![Bookmarklet in action](https://cloud.githubusercontent.com/assets/281553/2622250/a46eee74-bc9c-11e3-89eb-49f04c0fe1fd.png)
 
