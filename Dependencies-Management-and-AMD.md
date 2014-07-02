@@ -53,6 +53,8 @@ Il comando --save specifica a bower che queste risorse devono essere inserite al
 
 Aprite il file `bower.json` e verificate che queste risorse sono effettivamente state inserite.
 
+Per avere la lista completa dei pacchetti possibili da installare clicca qui http://bower.io/search/
+
 > Un altro modo per installare una dipendenza attraverso bower è quella di inserirla manualmente nel file `bower.json`. Aggiungiamo tra le dipendenze anche bootstrap tra le dipendenze:
 ```
 "dependencies": {
