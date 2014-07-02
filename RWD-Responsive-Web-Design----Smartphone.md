@@ -51,7 +51,7 @@ L'approccio mobile first (o mobile up) è quello che parte dalla progettazione d
 
 
 #### Step 1. Aprire la pagina
-Aprire nel browser la pagina index.html (dalla cartella codemotion2014-responsive-dev)
+Aprire nel browser la pagina index.html (dalla cartella codemotion2014 se avete usato git)
 
 Aprire il codice sorgente e studiare velocemente la struttura semantica della pagina.
 
@@ -70,14 +70,16 @@ Portiamo alla risoluzione più bassa (almeno 400px) restringendo la finestra del
 Definiamo quindi i seguenti punti
 * cosa deve succedere al sito quando visualizzo la pagina con risoluzioni basse.
 * qual'è il suo comportamento.
-* come si deve disporre il contenuto.
+* come si deve disporre il contenuto 
+
+> ES: nella maggior parte dei casi i contenuti si dispongono verticalmente per facilitare la lettura.
 
 #### Step 5. Implementiamo il comportamento desiderato del contenuto alle basse risoluzioni
 
 Una volta definito in che modo la pagina dovrà visualizzarsi all'interno del browser, si comincia con la progettazione della prima media query, quella che definirà come il contenuto dovrà disporsi nella viewport del browser.
 
 Tenendo sempre in considerazione che lo spazio è decisamente ridotto, non mostreremo immagini all'interno delle notizie.
-Il banner viene nascosto.
+Quindi il banner viene nascosto.
 Tutto il contenuto avrà una disposizione verticale.
 Tutti i contenitori adattano la propria dimensione in modo tale che la barra orizzontale non venga mai visualizzata.
 
