@@ -6,9 +6,9 @@ Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javasc
 * Modulo 4: [Geolocation API](Geolocation-API)
 * Modulo 5: [Webstorage API](Webstorage API)
 * Modulo 6: [Websocket API](Websocket API)
-* BONUS: [CSS Preprocessors](CSS Preprocessors) (No Labs)
+* BONUS: CSS Preprocessors (No Labs)
 * Modulo 8: JavaScript Performance Optimization
-* Modulo 9: JavaScript Dependencies & MVC Design Pattern
+* Modulo 9: JavaScript Dependencies & Design Pattern
 * Modulo 10: Analisi delle Performance con Chrome Dev Tools
 * BONUS: [Minifizzazione](Minifizzazione) with Grunt and Uglify
 
