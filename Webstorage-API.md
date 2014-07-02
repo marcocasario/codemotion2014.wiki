@@ -34,7 +34,7 @@ La nostra pagina dei contatti deve contenere nella parte centrale il form per l'
 Aggiungiamo il form utilizzando i nuovi input type di HTML5:
 
 **Elenco dei campi**:
-* input type text class="input" id="firstname" name="firstname"  il deve essere obbligatorio, possiamo eventualmente anche aggiungere l'autofocus 
+* input type text class="input" id="firstname" name="firstname"  il campo deve essere obbligatorio, possiamo eventualmente anche aggiungere anche l'autofocus 
 * input type email class="input" id="email" name="email" il campo deve essere obbligatorio
 * input type data class="input" id="born" name="born" il campo deve essere obbligatorio
 * input type text class="input" id="topic" name="topic" il campo deve essere obbligatorio, in questo caso implementare anche un oggetto di tipo datalist
