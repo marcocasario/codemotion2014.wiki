@@ -18,17 +18,16 @@ javascript:%20(function%20()%20{var%20jsCode%20=%20document.createElement(%27scr
 
 Oppure, [a questo indirizzo ](http://seesparkbox.com/foundry/media_query_bookmarklet) trovi la pagina ufficiale per installare il tool.
 
-Una volta aggiunto sulla barra, per utilizzarlo sarà sufficiente cliccare sul link. Così facendo il tool verrà immediatamente eseguito.
+Dovo aver aggiunto il bookmark sulla barra, per utilizzarlo sarà sufficiente cliccare sul relativo elemento. Così facendo il tool verrà immediatamente eseguito.
 
 
 
 #### Step 2. Usare il bookmarklet
-Una volta lanciato il bookmarklet mostrerà una nuova "finestra" sul browser con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
+Una volta lanciato il bookmarklet mostrerà una nuova piccola "finestra" sul browser con le informazioni riguardo la dimensione in pixel della finestra del browser, la posizione del mouse in coordinate x e y, e il valore del min-width espresso in em.
 
 ![Bookmarklet in action](https://cloud.githubusercontent.com/assets/281553/2622250/a46eee74-bc9c-11e3-89eb-49f04c0fe1fd.png)
 
-Cambiando la dimensione della finestra i valori nel box cambieranno di conseguenza. Questo tool ci permetterà, in fase di progettazione del sito, di capire a che risoluzioni applicare le mediaquery, ed in fase di test di vedere con precisione quando le mediaqueries verranno applicate
-
+Cambiando la dimensione della finestra i valori nel box cambieranno di conseguenza. Questo tool ci permetterà, in fase di progettazione del sito, di capire a che risoluzioni applicare le mediaquery, ed in fase di test di vedere con precisione quando le mediaqueries verranno applicate.
 
 
 #### Step 3. Ulteriori tool per il responsive
@@ -106,7 +105,7 @@ Al suo interno cominciamo ad implementare le istruzioni per definire il comporta
 
 #### Step 2. Specifichiamo al suo interno le seguenti proprietà
 
-Una volta aggiunta la media query che scatterà non appena la risoluzione andrà sotto i 479px, possiamo comunicare al browser cosa dovrà accadere.
+Aggiunta la media query, questa sarà presa in considerazione non appena la risoluzione del browser sarà minore uguale a 479px. Al suo interno possiamo comunicare al browser in che modo deve ricalcolare gli stili.
 
 Il layout a questa risoluzione deve svilupparsi verticalmente, con tutti gli elementi renderizzati uno sotto l'altro. Cominciamo nascondendo gli elementi come menù e banner che non devono essere visualizzati da un device come lo smartphone applicando il "display:none;" 
 
