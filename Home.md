@@ -1,16 +1,17 @@
 Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javascript and NodeJs
 
-* Modulo 1: [Bootstrap](bootstrap) - NodeJS, Yeoman, Grunt, Bower
-* Modulo 2: [Responsive Markup - Parte prima](RWD-Responsive-Web-Design----Smartphone)
-* Modulo 3: [Responsive Markup - Parte seconda](RWD-Responsive-Web-Design----Tablet)
-* Modulo 4: [Geolocation API](Geolocation-API)
-* Modulo 5: [Webstorage API](Webstorage API)
-* Modulo 6: [Websocket API](Websocket API)
-* BONUS: CSS Preprocessors (No Labs)
+* Modulo 1: [Bootstrap](1)--Bootstrap) - NodeJS, Yeoman, Grunt, Bower
+* Modulo 2: [Responsive Markup - Parte prima](2)--RWD-Responsive-Web-Design----Smartphone)
+* Modulo 3: [Responsive Markup - Parte seconda](3)--RWD-Responsive-Web-Design----Tablet)
+* Modulo 4: [Geolocation API](4)--Geolocation-API)
+* Modulo 5: [Webstorage API](5)--Webstorage API)
+* Modulo 6: [Websocket API](6)--Websocket API)
+* BONUS: CSS Preprocessors (7)--No Labs)
 * Modulo 8: JavaScript Performance Optimization
 * Modulo 9: JavaScript Dependencies & Design Pattern
 * Modulo 10: Analisi delle Performance con Chrome Dev Tools
-* BONUS: [Minifizzazione](Minifizzazione) with Grunt and Uglify
+* BONUS: [Minifizzazione](8)--Minifizzazione) with Grunt and Uglify
+* BONUS: [Test](9)--Test) with Grunt and Uglify
 
 
 SLIDE DEL CORSO (pwd marcocasario)
