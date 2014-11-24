@@ -74,6 +74,9 @@ Come si può notare aprendo i file css/html scaricati, il contenuto ha tutto il 
 ***
 ### Inizializzare il progetto Codemotion2014
 
+Abbiamo visto sopra quali sono gli strumenti per velocizzare la fase di start-up del progetto.
+Ora possiamo cancellare o rinominare la cartella codemotion2014.
+
 Per tutti i lab eseguiti durante il corso, è possibile utilizzare alcuni comandi `git` per clonare e spostarsi all'interno dei vari step previsti.
 E' possibile clonare il progetto direttamente da questo indirizzo:
 https://github.com/marcocasario/codemotion2014/tree/responsive-dev
