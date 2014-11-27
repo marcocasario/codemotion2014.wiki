@@ -17,7 +17,7 @@ SLIDE DEL CORSO (pwd marcocasario)
 https://www.dropbox.com/sh/edmhssfls38obws/AD-Ya7-YIa
 
 HTML5 Solutions Book
-https://www.dropbox.com/s/95q4uv4zbzgxc61/HTML5_Solutions.pdf
+https://www.dropbox.com/s/95q4uv4zbzgxc61/HTML5_Solutions.pdf?dl=0
 
 CSS3 Solutions Book
-https://www.dropbox.com/s/6218wptg9kijue0/CSS3_Solutions_Complete.pdf
+https://www.dropbox.com/s/h4knsx1jp3k5g4v/CSS3_Solutions_Complete.pdf?dl=0
