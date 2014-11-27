@@ -11,7 +11,6 @@ Workshop: Upgrading the Responsive Web Apps Development with HTML5, CSS3, Javasc
 * Modulo 9: [JavaScript Dependencies & Design Pattern](09.Dependencies-Management-and-AMD)
 * Modulo 10: Analisi delle Performance con Chrome Dev Tools
 * BONUS: [Minifizzazione](11.Minifizzazione) with Grunt and Uglify
-* BONUS: [Test](12.Test) with Jasmine and Protractor
 
 
 SLIDE DEL CORSO (pwd marcocasario)
